@@ -16,3 +16,5 @@ The Android project is in the repository root. GitHub Actions builds a debug APK
 Open **Actions → Build Mohsin AI Hub APK → Artifacts** to download `Mohsin-AI-Hub-APK` after a successful run.
 
 This app opens official AI provider websites. It does not include or unlock paid subscriptions.
+
+Android app assets are synchronized with the current web app interface.
