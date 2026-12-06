@@ -5,17 +5,18 @@ import android.os.Bundle;
 import android.net.Uri;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.webkit.WebChromeClient;
-import android.webkit.WebSettings;
-import android.webkit.WebResourceRequest;
-import android.webkit.ValueCallback;
+import android.os.Build;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import androidx.browser.customtabs.CustomTabsCallback;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
 import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
+import java.util.concurrent.Executor;
 
 public class MainActivity extends Activity {
     private static final String APP_URL = "https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/";
@@ -23,6 +24,7 @@ public class MainActivity extends Activity {
     private CustomTabsClient tabsClient;
     private CustomTabsSession tabsSession;
     private boolean launched = false;
+    private boolean authenticated = false;
 
     private final CustomTabsServiceConnection connection = new CustomTabsServiceConnection() {
         @Override public void onCustomTabsServiceConnected(ComponentName name, CustomTabsClient client) {
@@ -36,30 +38,59 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        if (state == null) {
-            boolean bound = CustomTabsClient.bindCustomTabsService(this, CHROME_PACKAGE, connection);
-            if (!bound) openBrowserFallback();
+        if (state == null) authenticateBeforeLaunch();
+    }
+
+    private void authenticateBeforeLaunch() {
+        BiometricManager manager = BiometricManager.from(this);
+        int availability = manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK
+                | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+        if (availability != BiometricManager.BIOMETRIC_SUCCESS) {
+            Toast.makeText(this, "ফোনে Fingerprint বা Screen Lock PIN সেটআপ করুন, তারপর আবার চেষ্টা করুন।", Toast.LENGTH_LONG).show();
+            finish();
+            return;
         }
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt prompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                authenticated = true;
+                bindAndLaunch();
+            }
+            @Override public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                Toast.makeText(MainActivity.this, "পরিচয় নিশ্চিত হয়নি: " + errString, Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+        BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Mohsin AI Hub")
+                .setSubtitle("Fingerprint অথবা ফোনের Screen Lock PIN দিয়ে প্রবেশ করুন")
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK
+                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                .build();
+        prompt.authenticate(info);
+    }
+
+    private void bindAndLaunch() {
+        if (!authenticated || isFinishing()) return;
+        boolean bound = CustomTabsClient.bindCustomTabsService(this, CHROME_PACKAGE, connection);
+        if (!bound) openBrowserFallback();
     }
 
     private void launchTrustedActivity() {
-        if (launched || tabsSession == null || isFinishing()) return;
+        if (!authenticated || launched || tabsSession == null || isFinishing()) return;
         launched = true;
-        new TrustedWebActivityIntentBuilder(Uri.parse(APP_URL))
-            .build(tabsSession)
-            .launchTrustedWebActivity(this);
+        new TrustedWebActivityIntentBuilder(Uri.parse(APP_URL)).build(tabsSession).launchTrustedWebActivity(this);
     }
 
     private void openBrowserFallback() {
-        if (launched || isFinishing()) return;
+        if (!authenticated || launched || isFinishing()) return;
         launched = true;
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(APP_URL));
             intent.setPackage(CHROME_PACKAGE);
             startActivity(intent);
         } catch (Exception e) {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(APP_URL));
-            startActivity(intent);
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(APP_URL)));
         }
         finish();
     }
