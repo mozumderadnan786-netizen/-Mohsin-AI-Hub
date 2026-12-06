@@ -69,32 +69,32 @@
 </div>
 <p class="notice">এখানে ক্লায়েন্টের ফোন নম্বর, ইমেইল, ঠিকানা, OTP, পাসওয়ার্ড, ব্যাংক বা কার্ডের তথ্য রাখবে না। প্রকৃত কাজ, চুক্তি ও পেমেন্ট বিশ্বস্ত প্রাপ্তবয়স্কের তত্ত্বাবধানে পরিচালনা করবে।</p>
 </section><section id="fiverr" class="view panel hidden">
-<h2>🚀 Fiverr Assistant · Mohsin AI Hub</h2>
+<h2>🚀 Fiverr Assistant · Mohsin AI Hub</h2><p class="notice">শুরু করার নিয়ম: (১) Cloud AI-এর জন্য Sign in/Create account, (২) Agent বেছে কাজ লিখে “AI দিয়ে উত্তর তৈরি”, (৩) ফলাফল কপি করে নিজে যাচাই। Fiverr-এ কোনো কাজ স্বয়ংক্রিয়ভাবে প্রকাশ বা পাঠানো হয় না।</p>
 <p class="notice">Fiverr-এর কাজের জন্য খসড়া ও পরিকল্পনা তৈরি করো। এই মডিউল তোমার লেখা তথ্য থেকে Draft বানায়; এটি Fiverr-এ লগইন, মেসেজ পাঠানো, Gig প্রকাশ বা অর্ডার পরিবর্তন করে না। সংবেদনশীল তথ্য লিখবে না।</p>
 <div class="panel" id="fiverrCloudAI">
 <h2>🔐 Fiverr AI Login & Cloud Assistant</h2>
-<p class="notice">AI ব্যবহার করতে Supabase email account দিয়ে প্রবেশ করো। নিজের email ব্যবহার করো; পাসওয়ার্ড কাউকে দেবে না। Sign up করলে email confirmation লাগতে পারে।</p>
+<p class="notice">Cloud AI Agent চালাতে Supabase email account দিয়ে Sign in করো। নতুন হলে Create account চাপো এবং email confirmation সম্পন্ন করো। Sign in না করেও নিচের Client Reply ও Gig Draft Builder ব্যবহার করা যাবে।</p>
 <label class="notice" for="faiEmail">Email</label><input id="faiEmail" class="field" type="email" autocomplete="email" maxlength="254" placeholder="তোমার email">
 <label class="notice" for="faiPassword">Password</label><input id="faiPassword" class="field" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="কমপক্ষে ৮ অক্ষর">
-<div class="row"><button id="faiSignIn" type="button">Sign in</button><button id="faiSignUp" type="button" style="background:#26364d;color:#eef5ff">Create account</button><button id="faiSignOut" type="button" class="danger hidden">Sign out</button></div>
+<div class="row"><button id="faiSignIn" type="button">Sign in</button><button id="faiSignUp" type="button" style="background:#26364d;color:#eef5ff">Create account</button><button id="faiSignOut" type="button" class="danger hidden">Sign out</button></div><p class="notice">Sign in সফল হলে ৯টি Agent পাওয়া যাবে: Gig, Client Reply, SEO, Pricing, Proposal, Portfolio, Design, Coding ও Quality Review।</p>
 <p class="notice" id="faiAuthStatus" aria-live="polite">Supabase account সংযুক্ত নয়।</p>
 <div id="faiWorkspace" class="hidden">
-<label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="design">🎨 Fiverr Design Agent</option><option value="coding">💻 Fiverr Coding Agent</option></select>
-<label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="12000" placeholder="কী ডিজাইন বা কোড তৈরি করতে হবে লিখো..."></textarea>
+<label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="gig">🚀 Fiverr Gig Builder Agent</option><option value="reply">💬 Client Reply Agent</option><option value="seo">🔎 Gig SEO & Keywords Agent</option><option value="pricing">💰 Pricing & Package Agent</option><option value="proposal">📝 Proposal Agent</option><option value="portfolio">🖼️ Portfolio Coach Agent</option><option value="design">🎨 Design Agent</option><option value="coding">💻 Coding Agent</option><option value="review">✅ Quality Review Agent</option></select>
+<label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="12000" placeholder="উদাহরণ: আমার Canva social media design সার্ভিসের জন্য Fiverr gig title, description, ৫টি FAQ ও ৩টি package draft তৈরি করো। নিজের অভিজ্ঞতা বানিয়ে লিখবে না."></textarea>
 <button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button>
 <label class="notice" for="faiAnswer">AI উত্তর</label><textarea id="faiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
 <p class="notice" id="faiRunStatus" aria-live="polite"></p>
 </div>
 </div>
 <div class="panel" id="fiverrAssistant">
-<h2>💬 Client Reply Draft</h2>
+<h2>💬 Client Reply Draft · Sign in ছাড়াই ব্যবহার</h2>
 <label class="notice" for="faTone">উত্তরের ধরন</label><select id="faTone" class="field"><option value="professional">Professional & polite</option><option value="friendly">Friendly & concise</option><option value="clarify">Ask for project details</option><option value="delivery">Delivery update</option></select>
 <label class="notice" for="faClientMsg">ক্লায়েন্টের মেসেজ (গোপন তথ্য বাদ দিয়ে)</label><textarea id="faClientMsg" class="field" rows="3" placeholder="ক্লায়েন্ট কী বলেছেন?"></textarea>
 <label class="notice" for="faReply">Reply Draft</label><textarea id="faReply" class="field" rows="5" placeholder="তৈরি করা উত্তর এখানে দেখা যাবে"></textarea>
 <div class="row"><button id="faMakeReply" type="button">Reply Draft তৈরি</button><button id="faCopyReply" type="button" style="background:#26364d;color:#eef5ff">Copy Reply</button></div>
 </div>
 <div class="panel">
-<h2>🧩 Gig Description Builder</h2>
+<h2>🧩 Gig Description Builder · Sign in ছাড়াই ব্যবহার</h2>
 <label class="notice" for="faService">সার্ভিস</label><select id="faService" class="field"><option>CapCut Video Editing</option><option>Canva Graphic Design</option><option>Product Photo Editing</option><option>Social Media Content Design</option><option>Other digital service</option></select>
 <label class="notice" for="faTitle">Gig-এর মূল শিরোনাম / কাজ</label><input id="faTitle" class="field" maxlength="100" placeholder="যেমন: Short product video editing">
 <label class="notice" for="faAudience">টার্গেট ক্লায়েন্ট</label><input id="faAudience" class="field" maxlength="100" placeholder="যেমন: small business owners">
