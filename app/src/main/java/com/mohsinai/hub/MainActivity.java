@@ -1,6 +1,6 @@
 package com.mohsinai.hub;
 
-import android.app.Activity;
+import androidx.fragment.app.FragmentActivity;
 import android.os.Bundle;
 import android.net.Uri;
 import android.content.ComponentName;
@@ -18,7 +18,7 @@ import androidx.browser.customtabs.CustomTabsSession;
 import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 import java.util.concurrent.Executor;
 
-public class MainActivity extends Activity {
+public class MainActivity extends FragmentActivity {
     private static final String APP_URL = "https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/";
     private static final String CHROME_PACKAGE = "com.android.chrome";
     private CustomTabsClient tabsClient;
