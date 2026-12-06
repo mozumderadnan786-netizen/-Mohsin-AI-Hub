@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         launched = true;
         new TrustedWebActivityIntentBuilder(Uri.parse(APP_URL))
             .build(tabsSession)
-            .launchActivity(this, 0);
+            .launchActivity(this);
     }
 
     private void openBrowserFallback() {
