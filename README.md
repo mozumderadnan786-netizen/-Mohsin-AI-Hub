@@ -2,6 +2,14 @@
 
 Personal AI tools dashboard and Android app source.
 
+## Web App (PWA)
+The web app is available from the repository root. The GitHub Pages workflow deploys it on every push to `main`.
+
+After enabling GitHub Pages, open:
+`https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/`
+
+On Android Chrome, open the site menu and choose **Add to Home screen** to install it as a web app.
+
 ## Android APK
 The Android project is in the repository root. GitHub Actions builds a debug APK on every push to `main` or via manual workflow dispatch.
 
