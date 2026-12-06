@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mohsinai.hub",
+      "sha256_cert_fingerprints": [
+        "A2:2F:30:5F:C3:E0:7A:80:71:EE:83:E0:F1:2F:E8:5B:75:80:2E:03:D1:54:E9:94:93:90:28:50:A6:29:AB:75"
+      ]
+    }
+  }
+]
