@@ -39,14 +39,14 @@ public class MainActivity extends FragmentActivity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-        if (state == null) authenticateWithFingerprint();
+        authenticateWithFingerprint();
     }
 
     private void authenticateWithFingerprint() {
         BiometricManager manager = BiometricManager.from(this);
-        int availability = manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK);
+        int availability = manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG);
         if (availability != BiometricManager.BIOMETRIC_SUCCESS) {
-            Toast.makeText(this, "ফোনের Fingerprint/biometric চালু করে আবার চেষ্টা করুন।", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "ফোনে শক্তিশালী biometric authentication (যেমন Fingerprint) চালু করে আবার চেষ্টা করুন।", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -61,12 +61,12 @@ public class MainActivity extends FragmentActivity {
                 finish();
             }
             @Override public void onAuthenticationFailed() {
-                Toast.makeText(MainActivity.this, "Fingerprint মেলেনি। আবার চেষ্টা করুন।", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Biometric মেলেনি। আবার চেষ্টা করুন।", Toast.LENGTH_SHORT).show();
             }
         });
         BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
                 .setTitle("Mohsin AI Hub")
-                .setSubtitle("Fingerprint দিয়ে পরিচয় নিশ্চিত করুন")
+                .setSubtitle("শক্তিশালী biometric দিয়ে পরিচয় নিশ্চিত করুন")
                 .setNegativeButtonText("বন্ধ করুন")
                 .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
                 .build();
