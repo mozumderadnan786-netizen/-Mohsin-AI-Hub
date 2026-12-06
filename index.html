@@ -315,4 +315,38 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  initFiverrCloudAuth();
 })();
 
-</script></body></html>
+</script>
+<script>
+/* Independent navigation fallback: keeps tabs usable even if an optional module fails. */
+(function(){
+  function showTab(id){
+    var target=document.getElementById(id);
+    if(!target || !target.classList.contains('view')) return false;
+    document.querySelectorAll('#app .view').forEach(function(section){
+      section.classList.toggle('hidden',section.id!==id);
+    });
+    document.querySelectorAll('#app [data-tab]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-tab')===id);
+    });
+    if(id==='vault' && typeof listPhotos==='function') { try{listPhotos()}catch(e){} }
+    if(id==='photoalbum' && typeof renderPhotoAlbum==='function') { try{renderPhotoAlbum()}catch(e){} }
+    window.scrollTo({top:0,behavior:'smooth'});
+    return true;
+  }
+  document.addEventListener('click',function(event){
+    var control=event.target.closest('#app [data-tab]');
+    if(!control) return;
+    var id=control.getAttribute('data-tab');
+    if(!id) return;
+    if((id==='vault'||id==='photoalbum') && typeof key!=='undefined' && !key && typeof requestVaultUnlock==='function'){
+      event.preventDefault();requestVaultUnlock(id);return;
+    }
+    if(showTab(id)){event.preventDefault();event.stopPropagation();}
+  },true);
+  window.addEventListener('DOMContentLoaded',function(){
+    var first=document.querySelector('#app .view#home');
+    if(first) showTab('home');
+  });
+})();
+</script>
+</body></html>
