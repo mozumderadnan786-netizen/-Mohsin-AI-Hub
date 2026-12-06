@@ -1,6 +1,8 @@
 name: Build Mohsin AI Hub APK
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
