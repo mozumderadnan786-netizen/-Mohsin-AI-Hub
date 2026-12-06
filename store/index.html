@@ -41,7 +41,7 @@ footer{background:var(--navy);color:#fff;padding:35px 22px}.foot{max-width:1180p
 <header><div class="nav">
   <div class="brand">MOHSIN ADNAN<span>ONLINE STORE</span></div>
   <div class="search"><input id="search" placeholder="Search products..." aria-label="Search products"><button onclick="renderProducts()">Search</button></div>
-  <div class="nav-actions"><button class="pill" onclick="openCart()">Cart (<span id="count">0</span>)</button></div>
+  <div class="nav-actions"><a class="pill" href="ledger.html" style="text-decoration:none;display:inline-block">📒 Orders & Ledger</a><button class="pill" onclick="openCart()">Cart (<span id="count">0</span>)</button></div>
 </div></header>
 <section class="hero"><div class="hero-inner">
   <div><div class="eyebrow">One store · Endless choices</div><h1>Find what you<br>love. Shop easy.</h1><p>Discover everyday essentials, electronics, home accessories, fashion and more, all in one convenient online store for the UAE.</p><button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP COLLECTION</button></div>
@@ -62,7 +62,7 @@ footer{background:var(--navy);color:#fff;padding:35px 22px}.foot{max-width:1180p
 </div></div></section>
 <footer><div class="foot"><div><div class="brand" style="color:white">MOHSIN ADNAN<span>ONLINE STORE</span></div><p>Your everyday online shopping destination in the UAE.</p></div><div><b>Customer service</b><p>WhatsApp: +971 52 697 9521<br>Email: Add your business email<br>Location: Dubai, United Arab Emirates</p></div><div><small>© 2026 Mohsin Adnan Online Store. All rights reserved.</small></div></div></footer>
 <aside class="cart-panel" id="cart"><div class="cart-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"><div class="empty">Your cart is empty.</div></div><div class="total"><span>Total</span><span id="total">AED 0.00</span></div><button class="checkout" onclick="checkout()">CONTINUE TO ORDER</button></aside>
-<div class="modal-bg" id="modal"><div class="modal"><div class="cart-head"><h2>Order details</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:#697386;font-size:13px">This demo collects order details locally. Connect a payment and order service before launching.</p><form id="orderForm"><label>Full name</label><input required id="customer" placeholder="Your name"><label>UAE mobile number</label><input required id="phone" placeholder="+971..."><label>Delivery area / address</label><input required id="address" placeholder="Area, building, street"><label>Payment preference</label><select id="payment"><option>Cash on delivery (to be confirmed)</option><option>Online payment (not connected yet)</option></select><button class="primary" type="submit">SUBMIT DEMO ORDER</button></form></div></div>
+<div class="modal-bg" id="modal"><div class="modal"><div class="cart-head"><h2>Order details</h2><button class="close" onclick="closeModal()">✕</button></div><p style="color:#697386;font-size:13px">Order details are saved to this device's local ledger, then WhatsApp opens. Cloud sync and online payment are not connected.</p><form id="orderForm"><label>Full name</label><input required id="customer" placeholder="Your name"><label>UAE mobile number</label><input required id="phone" placeholder="+971..."><label>Delivery area / address</label><input required id="address" placeholder="Area, building, street"><label>Payment preference</label><select id="payment"><option>Cash on delivery (to be confirmed)</option><option>Online payment (not connected yet)</option></select><button class="primary" type="submit">SEND ORDER TO WHATSAPP</button></form></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const products=[
@@ -85,7 +85,26 @@ function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
 function openCart(){document.getElementById('cart').classList.add('open')}function closeCart(){document.getElementById('cart').classList.remove('open')}
 function checkout(){if(!cart.length){showToast('Add a product first');return}closeCart();document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const details={name:document.getElementById('customer').value,phone:document.getElementById('phone').value,address:document.getElementById('address').value,payment:document.getElementById('payment').value,items:cart.map(x=>`${x.name} x ${x.qty}`).join(', '),total:money(cart.reduce((s,x)=>s+x.price*x.qty,0))};const message='New order - Mohsin Adnan Online Store\\nName: '+details.name+'\\nCustomer phone: '+details.phone+'\\nDelivery address: '+details.address+'\\nPayment preference: '+details.payment+'\\nItems: '+details.items+'\\nTotal: '+details.total+'\\nPlease confirm availability and delivery.';const url='https://wa.me/971526979521?text='+encodeURIComponent(message);window.open(url,'_blank');showToast('Opening WhatsApp to send your order');});
+function saveOrderToLedger(d){
+ const k='mohsin-store-v1';const s=JSON.parse(localStorage.getItem(k)||'{}');
+ const meta=Object.assign({storeName:'Mohsin Adnan Online Store',currency:'AED',cc:'971',phone:'971526979521'},s.meta||{});
+ const customers=s.customers||[],orders=s.orders||[],payments=s.payments||[];
+ const phone=d.phone.replace(/\D/g,'');
+ let c=customers.find(x=>phone.length>=6&&(x.phone||'').replace(/\D/g,'')===phone);
+ if(!c){c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:d.name,phone:d.phone,address:d.address,createdAt:Date.now()};customers.push(c)}
+ else{c.name=d.name;c.address=d.address}
+ const no=Math.max(0,...orders.map(x=>Number(x.no)||0))+1;
+ orders.push({id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),no,date:new Date().toISOString().slice(0,10),customerId:c.id,items:cart.map(x=>({name:x.name,qty:x.qty,price:x.price})),discount:0,delivery:0,status:'new',note:'Payment preference: '+d.payment+' | Delivery: '+d.address,createdAt:Date.now()});
+ localStorage.setItem(k,JSON.stringify({meta,customers,orders,payments}));
+}
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const details={name:document.getElementById('customer').value.trim(),phone:document.getElementById('phone').value.trim(),address:document.getElementById('address').value.trim(),payment:document.getElementById('payment').value,items:cart.map(x=>x.name+' x '+x.qty).join(', '),total:money(cart.reduce((s,x)=>s+x.price*x.qty,0))};
+ try{saveOrderToLedger(details)}catch(err){showToast('Local ledger save failed; WhatsApp can still open')}
+ const message='New order - Mohsin Adnan Online Store\nName: '+details.name+'\nCustomer phone: '+details.phone+'\nDelivery address: '+details.address+'\nPayment preference: '+details.payment+'\nItems: '+details.items+'\nTotal: '+details.total+'\nPlease confirm availability and delivery.';
+ const url='https://wa.me/971526979521?text='+encodeURIComponent(message);
+ window.open(url,'_blank');showToast('Order saved to this device ledger; opening WhatsApp');
+});
 function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
 document.getElementById('search').addEventListener('input',renderProducts);renderProducts();
 </script>
