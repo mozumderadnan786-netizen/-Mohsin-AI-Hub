@@ -4,4 +4,5 @@ android { namespace 'com.mohsinai.hub'; compileSdk 35; defaultConfig { applicati
 dependencies {
     implementation 'androidx.browser:browser:1.8.0'
     implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.fragment:fragment:1.8.5'
 }
