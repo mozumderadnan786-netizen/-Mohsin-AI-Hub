@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Mohsin AI Hub — আপনার AI tools এক জায়গায়"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Mohsin AI Hub</title><script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleDrive()"></script>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--line:#26364d;--muted:#9aabc1;--text:#eef5ff;--accent:#64d7bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#19324a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#09201c;font-weight:700}.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#64d7bd,#6da8ff);display:grid;place-items:center;color:#071721;font-weight:900;font-size:19px}.muted{color:var(--muted)}h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 12px}.panel{background:#131f31eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}.hero{padding:24px;background:linear-gradient(120deg,#16394a,#18253b);border-color:#31566b}.hero p{line-height:1.6;color:#c4d5e6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{display:block;text-decoration:none;color:var(--text);background:#1a2a40;border:1px solid #30435b;border-radius:14px;padding:15px;min-height:94px}.tile b{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#24344b;color:#dce9f7}.tabs button.active{background:var(--accent);color:#09201c}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #40536d;background:#0d1726;color:white;margin:8px 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:13px;color:#b7c6d9;line-height:1.55}.danger{background:#59313a;color:#ffe4e8}.photo{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#8294aa;font-size:12px;margin-top:28px}
-</style></head><body><main class="wrap">
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main class="wrap">
 <header class="top"><div class="logo">MA</div><div><h1>Mohsin AI Hub</h1><div class="muted">আপনার AI workspace</div></div></header>
 <section id="lock" class="panel hidden"><h2 id="lockTitle">🔐 নিরাপদ প্রবেশ</h2><p class="muted" id="lockText">৬ ডিজিটের PIN দিন</p><input id="pin" class="field" inputmode="numeric" maxlength="6" type="password" placeholder="৬ ডিজিটের PIN"><button id="unlock">প্রবেশ করুন</button><p id="lockMsg" class="notice"></p></section>
 <div id="app" class="hidden">
@@ -71,6 +71,21 @@
 </section><section id="fiverr" class="view panel hidden">
 <h2>🚀 Fiverr Assistant · Mohsin AI Hub</h2>
 <p class="notice">Fiverr-এর কাজের জন্য খসড়া ও পরিকল্পনা তৈরি করো। এই মডিউল তোমার লেখা তথ্য থেকে Draft বানায়; এটি Fiverr-এ লগইন, মেসেজ পাঠানো, Gig প্রকাশ বা অর্ডার পরিবর্তন করে না। সংবেদনশীল তথ্য লিখবে না।</p>
+<div class="panel" id="fiverrCloudAI">
+<h2>🔐 Fiverr AI Login & Cloud Assistant</h2>
+<p class="notice">AI ব্যবহার করতে Supabase email account দিয়ে প্রবেশ করো। নিজের email ব্যবহার করো; পাসওয়ার্ড কাউকে দেবে না। Sign up করলে email confirmation লাগতে পারে।</p>
+<label class="notice" for="faiEmail">Email</label><input id="faiEmail" class="field" type="email" autocomplete="email" maxlength="254" placeholder="তোমার email">
+<label class="notice" for="faiPassword">Password</label><input id="faiPassword" class="field" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="কমপক্ষে ৮ অক্ষর">
+<div class="row"><button id="faiSignIn" type="button">Sign in</button><button id="faiSignUp" type="button" style="background:#26364d;color:#eef5ff">Create account</button><button id="faiSignOut" type="button" class="danger hidden">Sign out</button></div>
+<p class="notice" id="faiAuthStatus" aria-live="polite">Supabase account সংযুক্ত নয়।</p>
+<div id="faiWorkspace" class="hidden">
+<label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="design">🎨 Fiverr Design Agent</option><option value="coding">💻 Fiverr Coding Agent</option></select>
+<label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="12000" placeholder="কী ডিজাইন বা কোড তৈরি করতে হবে লিখো..."></textarea>
+<button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button>
+<label class="notice" for="faiAnswer">AI উত্তর</label><textarea id="faiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
+<p class="notice" id="faiRunStatus" aria-live="polite"></p>
+</div>
+</div>
 <div class="panel" id="fiverrAssistant">
 <h2>💬 Client Reply Draft</h2>
 <label class="notice" for="faTone">উত্তরের ধরন</label><select id="faTone" class="field"><option value="professional">Professional & polite</option><option value="friendly">Friendly & concise</option><option value="clarify">Ask for project details</option><option value="delivery">Delivery update</option></select>
@@ -279,4 +294,25 @@ $('restoreVault').onchange=async ev=>{if(!key)return;const file=ev.target.files[
  renderIncome();renderMgmt();
 })();
 init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)initGoogleDrive()});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+/* Supabase Auth + Fiverr AI: public publishable key only; Gemini key remains server-side. */
+(()=>{
+ const SUPABASE_URL="https://evmjayqunkocdpssntuy.supabase.co";
+ const SUPABASE_PUBLIC_KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d";
+ let client=null;
+ const status=(s)=>{const el=$("faiAuthStatus");if(el)el.textContent=s};
+ const workspace=(yes)=>{$("faiWorkspace").classList.toggle("hidden",!yes);$("faiSignOut").classList.toggle("hidden",!yes)};
+ function initFiverrCloudAuth(){
+  if(!window.supabase?.createClient){status("Supabase client লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করো।");return}
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  client.auth.getSession().then(({data,error})=>{if(error){status("Session পরীক্ষা করা যায়নি: "+error.message);return}const user=data.session?.user;workspace(!!user);status(user?"Signed in: "+(user.email||"account"):"Supabase account সংযুক্ত নয়।")});
+  client.auth.onAuthStateChange((_event,session)=>{workspace(!!session?.user);status(session?.user?"Signed in: "+(session.user.email||"account"):"Supabase account সংযুক্ত নয়।")});
+ }
+ $("faiSignUp").onclick=async()=>{if(!client)return initFiverrCloudAuth();const email=$("faiEmail").value.trim(),password=$("faiPassword").value;if(!email||password.length<8){status("সঠিক email এবং অন্তত ৮ অক্ষরের password দাও।");return}status("Account তৈরি হচ্ছে…");const {data,error}=await client.auth.signUp({email,password});status(error?"Sign up ব্যর্থ: "+error.message:(data.session?"Account তৈরি ও sign in হয়েছে।":"Confirmation email পাঠানো হয়েছে—email verify করে sign in করো।"))};
+ $("faiSignIn").onclick=async()=>{if(!client)return initFiverrCloudAuth();const email=$("faiEmail").value.trim(),password=$("faiPassword").value;if(!email||!password){status("Email ও password দাও।");return}status("Sign in হচ্ছে…");const {error}=await client.auth.signInWithPassword({email,password});status(error?"Sign in ব্যর্থ: "+error.message:"Sign in সফল।")};
+ $("faiSignOut").onclick=async()=>{if(!client)return;const {error}=await client.auth.signOut();status(error?"Sign out ব্যর্থ: "+error.message:"Sign out হয়েছে।");workspace(false)};
+ $("faiRun").onclick=async()=>{if(!client){initFiverrCloudAuth();return}const prompt=$("faiPromptInput").value.trim(),mode=$("faiMode").value;if(!prompt){$("faiRunStatus").textContent="আগে কাজের নির্দেশনা লিখো।";return}const {data:{session}}=await client.auth.getSession();if(!session){$("faiRunStatus").textContent="আগে Supabase account দিয়ে Sign in করো।";return}const b=$("faiRun");b.disabled=true;b.textContent="AI কাজ করছে…";$("faiRunStatus").textContent="অনুরোধ পাঠানো হচ্ছে…";try{const {data,error}=await client.functions.invoke("fiverr-ai",{body:{mode,prompt}});if(error)throw error;if(data?.error)throw new Error(data.error);$("faiAnswer").value=data.answer||"AI কোনো উত্তর দেয়নি।";$("faiRunStatus").textContent="উত্তর তৈরি হয়েছে।"}catch(e){$("faiRunStatus").textContent="AI অনুরোধ ব্যর্থ: "+(e.message||"অজানা সমস্যা")+". Gemini Secret সেট করা আছে কি না যাচাই করো।"}finally{b.disabled=false;b.textContent="AI দিয়ে উত্তর তৈরি"}};
+ initFiverrCloudAuth();
+})();
+
 </script></body></html>
