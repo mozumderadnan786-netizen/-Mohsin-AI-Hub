@@ -66,9 +66,9 @@ public class MainActivity extends FragmentActivity {
         });
         BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
                 .setTitle("Mohsin AI Hub")
-                .setSubtitle("শক্তিশালী biometric দিয়ে পরিচয় নিশ্চিত করুন")
+                .setSubtitle("ফোনের শক্তিশালী biometric দিয়ে পরিচয় নিশ্চিত করুন")
                 .setNegativeButtonText("বন্ধ করুন")
-                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                 .build();
         prompt.authenticate(info);
     }
