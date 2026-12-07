@@ -68,13 +68,6 @@ Deno.serve(async (req: Request) => {
     const { data: { user }, error: authError } = await supabase.auth.getUser(token);
     if (authError || !user) return reply({ error: "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।" }, 401);
 
-    const now = Date.now();
-    const rateKey = user.id + ":" + agent;
-    const previous = lastCall.get(rateKey) || 0;
-    if (now - previous < COOLDOWN_MS) {
-      return reply({ error: "একটু অপেক্ষা করে আবার চেষ্টা করুন।" }, 429);
-    }
-
     let body: unknown;
     try { body = await req.json(); } catch { return reply({ error: "সঠিক JSON অনুরোধ পাঠান।" }, 400); }
     if (!body || typeof body !== "object") return reply({ error: "অনুরোধের তথ্য সঠিক নয়।" }, 400);
@@ -85,6 +78,13 @@ Deno.serve(async (req: Request) => {
     }
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 4000) {
       return reply({ error: "নির্দেশনা ফাঁকা অথবা ৪০০০ অক্ষরের বেশি।" }, 400);
+    }
+
+    const now = Date.now();
+    const rateKey = user.id + ":" + agent;
+    const previous = lastCall.get(rateKey) || 0;
+    if (now - previous < COOLDOWN_MS) {
+      return reply({ error: "একটু অপেক্ষা করে আবার চেষ্টা করুন।" }, 429);
     }
 
     lastCall.set(rateKey, now);
