@@ -407,9 +407,9 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   try{
    const design=await invokeAgent("fiverrdesign",prompt);
    statusText("faiRunStatus","Design handoff তৈরি হয়েছে। Coding Assistant এখন implementation পরিকল্পনা করছে…");
-   const handoff=("মূল অনুরোধ:\\n"+prompt+"\\n\\nDesign Assistant-এর handoff:\\n"+design.slice(0,1400)+"\\n\\nএই design brief অনুসারে Coding Assistant হিসেবে বাস্তবায়ন পরিকল্পনা, প্রয়োজনীয় কোড ও test steps দাও।").slice(0,4000);
+   const handoff=("মূল অনুরোধ:\n"+prompt+"\n\nDesign Assistant-এর handoff:\n"+design.slice(0,1400)+"\n\nএই design brief অনুসারে Coding Assistant হিসেবে বাস্তবায়ন পরিকল্পনা, প্রয়োজনীয় কোড ও test steps দাও।").slice(0,4000);
    const coding=await invokeAgent("fiverrcoding",handoff);
-   $("faiAnswer").value="DESIGN ASSISTANT — DESIGN BRIEF\\n\\n"+design+"\\n\\nCODING ASSISTANT — IMPLEMENTATION\\n\\n"+coding;
+   $("faiAnswer").value="DESIGN ASSISTANT — DESIGN BRIEF\n\n"+design+"\n\nCODING ASSISTANT — IMPLEMENTATION\n\n"+coding;
    statusText("faiRunStatus","দুই Agent সহযোগীভাবে কাজ শেষ করেছে। ফলাফল যাচাই করে ব্যবহার করুন।");
   }catch(e){statusText("faiRunStatus",friendlyError(e,e.data))}
   finally{setBusy(btn,false,"🎨 Design + Coding সহযোগী কাজ")}
