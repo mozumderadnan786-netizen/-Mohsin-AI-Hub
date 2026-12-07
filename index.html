@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Mohsin AI Hub — আপনার AI tools এক জায়গায়"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="logo-96.jpg"><title>Mohsin AI Hub</title><script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleDrive()"></script>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Mohsin AI Hub — আপনার AI tools এক জায়গায়"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/jpeg" href="logo-96.jpg"><link rel="apple-touch-icon" href="logo-96.jpg"><title>Mohsin AI Hub</title><script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleDrive()"></script>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--line:#26364d;--muted:#9aabc1;--text:#eef5ff;--accent:#f2b84b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#19324a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#09201c;font-weight:700}.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:1px solid #d9a441;box-shadow:0 0 18px #f2b84b44}.pin-logo{display:block;width:120px;height:120px;object-fit:cover;border-radius:50%;margin:4px auto 18px;border:2px solid #d9a441;box-shadow:0 0 28px #f2b84b44}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #6a5730;border-radius:999px;background:#332914;color:#ffe3a1;font-size:12px;font-weight:700}.counter{display:block;text-align:right;color:#9aabc1;font-size:12px;margin:-5px 0 10px}.agent-actions{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0}.agent-actions button{flex:1;min-width:130px}.agent-note{padding:10px 12px;border:1px solid #35445a;border-radius:12px;background:#101c2c;margin:10px 0;line-height:1.5}.muted{color:var(--muted)}h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 12px}.panel{background:#131f31eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}.hero{padding:24px;background:linear-gradient(120deg,#16394a,#18253b);border-color:#31566b}.hero p{line-height:1.6;color:#c4d5e6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{display:block;text-decoration:none;color:var(--text);background:#1a2a40;border:1px solid #30435b;border-radius:14px;padding:15px;min-height:94px}.tile b{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#24344b;color:#dce9f7}.tabs button.active{background:var(--accent);color:#09201c}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #40536d;background:#0d1726;color:white;margin:8px 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:13px;color:#b7c6d9;line-height:1.55}.danger{background:#59313a;color:#ffe4e8}.photo{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#8294aa;font-size:12px;margin-top:28px}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main class="wrap">
@@ -81,7 +81,7 @@
 <div id="faiWorkspace" class="hidden">
 <label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="gig">🚀 Fiverr Gig Builder Agent</option><option value="clientreply">💬 Client Reply Agent</option><option value="seo">🔎 Gig SEO & Keywords Agent</option><option value="pricing">💰 Pricing & Package Agent</option><option value="proposal">📝 Proposal Agent</option><option value="portfolio">🖼️ Portfolio Coach Agent</option><option value="fiverrdesign">🎨 Design Agent</option><option value="fiverrcoding">💻 Coding Agent</option><option value="review">✅ Quality Review Agent</option></select>
 <label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="4000" placeholder="উদাহরণ: আমার Canva social media design সার্ভিসের জন্য Fiverr gig title, description, ৫টি FAQ ও ৩টি package draft তৈরি করো। নিজের অভিজ্ঞতা বানিয়ে লিখবে না."></textarea><span id="faiPromptCount" class="counter">0 / 4000</span>
-<div class="agent-actions"><button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button><button id="faiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
+<div class="agent-actions"><button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button><button id="faiCollabRun" type="button" style="background:#29465c;color:#eef5ff">🎨 Design + Coding সহযোগী কাজ</button><button id="faiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
 <label class="notice" for="faiAnswer">AI উত্তর</label><textarea id="faiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
 <p class="notice" id="faiRunStatus" aria-live="polite"></p>
 </div>
@@ -324,6 +324,10 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  const statusText=(id,msg)=>{const n=$(id);if(n)n.textContent=msg};
  const setBusy=(btn,busy,label)=>{btn.disabled=busy;btn.textContent=busy?"AI ভাবছে…":label};
  function friendlyError(err,data){
+  const status=err?.context?.status||err?.status||0;
+  if(status===401)return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
+  if(status===429)return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(status===502||status===503)return "AI সার্ভিস এখন প্রস্তুত নয়। Backend Secret ও Deployment পরীক্ষা করতে হবে।";
   const raw=(data?.error||err?.message||"").toString().toLowerCase();
   if(raw.includes("401")||raw.includes("jwt")||raw.includes("sign in")||raw.includes("unauthorized"))return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
   if(raw.includes("429")||raw.includes("rate")||raw.includes("wait"))return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
@@ -391,6 +395,24 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   try{$("faiAnswer").value=await invokeAgent(agent,prompt);statusText("faiRunStatus","উত্তর তৈরি হয়েছে। পাঠানোর আগে নিজে যাচাই করুন।")}
   catch(e){statusText("faiRunStatus",friendlyError(e,e.data)+" Client Reply ও Gig Draft-এর offline template ব্যবহার করতে পারবেন।")}
   finally{setBusy(btn,false,"AI দিয়ে উত্তর তৈরি")}
+ };
+ $("faiCollabRun").onclick=async()=>{
+  const prompt=$("faiPromptInput").value.trim(),btn=$("faiCollabRun");
+  if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
+  if(prompt.length>4000){statusText("faiRunStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
+  const {data:{session}}=await client.auth.getSession();
+  if(!session){statusText("faiRunStatus","আগে Sign in করুন।");return}
+  setBusy(btn,true,"🎨 Design + Coding সহযোগী কাজ");
+  statusText("faiRunStatus","Design Assistant প্রথমে পরিকল্পনা তৈরি করছে…");
+  try{
+   const design=await invokeAgent("fiverrdesign",prompt);
+   statusText("faiRunStatus","Design handoff তৈরি হয়েছে। Coding Assistant এখন implementation পরিকল্পনা করছে…");
+   const handoff=("মূল অনুরোধ:\\n"+prompt+"\\n\\nDesign Assistant-এর handoff:\\n"+design.slice(0,1400)+"\\n\\nএই design brief অনুসারে Coding Assistant হিসেবে বাস্তবায়ন পরিকল্পনা, প্রয়োজনীয় কোড ও test steps দাও।").slice(0,4000);
+   const coding=await invokeAgent("fiverrcoding",handoff);
+   $("faiAnswer").value="DESIGN ASSISTANT — DESIGN BRIEF\\n\\n"+design+"\\n\\nCODING ASSISTANT — IMPLEMENTATION\\n\\n"+coding;
+   statusText("faiRunStatus","দুই Agent সহযোগীভাবে কাজ শেষ করেছে। ফলাফল যাচাই করে ব্যবহার করুন।");
+  }catch(e){statusText("faiRunStatus",friendlyError(e,e.data))}
+  finally{setBusy(btn,false,"🎨 Design + Coding সহযোগী কাজ")}
  };
  $("faiClear").onclick=()=>{$("faiPromptInput").value="";$("faiAnswer").value="";$("faiPromptCount").textContent="0 / 4000";statusText("faiRunStatus","ফর্ম পরিষ্কার করা হয়েছে।")};
 
