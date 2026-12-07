@@ -69,7 +69,8 @@ Deno.serve(async (req: Request) => {
     if (authError || !user) return reply({ error: "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।" }, 401);
 
     const now = Date.now();
-    const previous = lastCall.get(user.id) || 0;
+    const rateKey = user.id + ":" + agent;
+    const previous = lastCall.get(rateKey) || 0;
     if (now - previous < COOLDOWN_MS) {
       return reply({ error: "একটু অপেক্ষা করে আবার চেষ্টা করুন।" }, 429);
     }
@@ -86,7 +87,7 @@ Deno.serve(async (req: Request) => {
       return reply({ error: "নির্দেশনা ফাঁকা অথবা ৪০০০ অক্ষরের বেশি।" }, 400);
     }
 
-    lastCall.set(user.id, now);
+    lastCall.set(rateKey, now);
     const providerResponse = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
