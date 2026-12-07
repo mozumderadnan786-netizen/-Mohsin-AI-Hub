@@ -29,8 +29,7 @@ Google Sign-in ব্যবহার করলে Authentication → Providers �
 ## 4. GitHub Pages
 এই আপডেটের ফাইলগুলো Repository-র root-এ রাখুন:
 - `index.html`
-- `logo-96.jpg`
-- `logo-96.jpg`
+- `logo-96.jpg` (এটাই header logo, favicon ও app icon)
 - `manifest.webmanifest`
 - `sw.js`
 
