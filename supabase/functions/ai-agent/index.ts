@@ -5,7 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const MODEL = "claude-sonnet-5-5";
-const ALLOWED_ORIGIN = "https://mozumderadnan786.github.io";
+const ALLOWED_ORIGIN = "https://mozumderadnan786-netizen.github.io";
 const corsHeaders = {
   "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
