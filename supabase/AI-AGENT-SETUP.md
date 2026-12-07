@@ -21,7 +21,7 @@ Supabase Dashboard → Edge Functions → Secrets-এ:
 
 ## 3. Auth URL
 Supabase → Authentication → URL Configuration:
-- Site URL: `https://mozumderadnan786.github.io/-Mohsin-AI-Hub/`
+- Site URL: `https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/`
 - Redirect URLs-এ একই URL যোগ করুন।
 
 Google Sign-in ব্যবহার করলে Authentication → Providers → Google-এ Provider configure করতে হবে।
@@ -29,8 +29,8 @@ Google Sign-in ব্যবহার করলে Authentication → Providers �
 ## 4. GitHub Pages
 এই আপডেটের ফাইলগুলো Repository-র root-এ রাখুন:
 - `index.html`
-- `logo-192.png`
-- `favicon.png`
+- `logo-192.jpg`
+- `favicon.svg`
 - `manifest.webmanifest`
 - `sw.js`
 
