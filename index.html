@@ -81,7 +81,7 @@
 <div id="faiWorkspace" class="hidden">
 <label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="gig">🚀 Fiverr Gig Builder Agent</option><option value="clientreply">💬 Client Reply Agent</option><option value="seo">🔎 Gig SEO & Keywords Agent</option><option value="pricing">💰 Pricing & Package Agent</option><option value="proposal">📝 Proposal Agent</option><option value="portfolio">🖼️ Portfolio Coach Agent</option><option value="fiverrdesign">🎨 Design Agent</option><option value="fiverrcoding">💻 Coding Agent</option><option value="quality">✅ Quality Review Agent</option></select>
 <label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="4000" placeholder="উদাহরণ: আমার Canva social media design সার্ভিসের জন্য Fiverr gig title, description, ৫টি FAQ ও ৩টি package draft তৈরি করো। নিজের অভিজ্ঞতা বানিয়ে লিখবে না."></textarea><span id="faiPromptCount" class="counter">0 / 4000</span>
-<div class="agent-actions"><button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button><button id="faiCollabRun" type="button" style="background:#29465c;color:#eef5ff">🎨 Design + Coding সহযোগী কাজ</button><button id="faiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
+<div class="agent-actions"><button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button><button id="faiTestConnection" type="button" style="background:#176b57;color:#fff">🔌 AI সংযোগ পরীক্ষা</button><button id="faiCollabRun" type="button" style="background:#29465c;color:#eef5ff">🎨 Design + Coding সহযোগী কাজ</button><button id="faiCopyAnswer" type="button" style="background:#26364d;color:#eef5ff">উত্তর Copy</button><button id="faiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
 <label class="notice" for="faiAnswer">AI উত্তর</label><textarea id="faiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
 <p class="notice" id="faiRunStatus" aria-live="polite"></p>
 </div>
@@ -370,10 +370,13 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  const statusText=(id,msg)=>{const n=$(id);if(n)n.textContent=msg};
  const setBusy=(btn,busy,label)=>{btn.disabled=busy;btn.textContent=busy?"AI ভাবছে…":label};
  function friendlyError(err,data){
-  const status=err?.context?.status||err?.status||0;
+  const status=err?.context?.status||err?.status||err?.data?.status||0;
   if(status===401)return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
   if(status===429)return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
-  if(status===502||status===503)return "AI সার্ভিস এখন প্রস্তুত নয়। Backend Secret ও Deployment পরীক্ষা করতে হবে।";
+  if(status===403)return "এই ওয়েবসাইটের Origin অনুমোদিত নয়। Supabase Edge Function-এর CORS সেটিং পরীক্ষা করতে হবে।";
+  if(status===404)return "ai-agent Function পাওয়া যায়নি। Supabase-এ Function নাম ও Deployment পরীক্ষা করুন।";
+  if(status===502||status===503)return "AI সার্ভিস এখন প্রস্তুত নয়। Supabase Secret (ANTHROPIC_API_KEY অথবা GEMINI_API_KEY) ও Deployment পরীক্ষা করতে হবে.";
+  if(status===504)return "AI উত্তর দিতে সময় নিচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
   const raw=(data?.error||err?.message||"").toString().toLowerCase();
   if(raw.includes("401")||raw.includes("jwt")||raw.includes("sign in")||raw.includes("unauthorized"))return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
   if(raw.includes("429")||raw.includes("rate")||raw.includes("wait"))return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
@@ -383,7 +386,7 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  }
  async function invokeAgent(agent,prompt){
   const {data,error}=await client.functions.invoke("ai-agent",{body:{agent,prompt}});
-  if(error||data?.error)throw {message:error?.message||data?.error||"AI unavailable",data};
+  if(error||data?.error)throw {message:error?.message||data?.error||"AI unavailable",data,status:error?.context?.status||error?.status||0,context:error?.context};
   if(typeof data?.answer!=="string"||!data.answer.trim())throw {message:"AI returned no answer"};
   return data.answer;
  }
@@ -402,9 +405,19 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   $("faiSignOut")?.classList.toggle("hidden",!signed);
  }
  async function refreshAuth(){
-  const {data,error}=await client.auth.getSession();
-  if(error){updateAuth(null);statusText("faiAuthStatus","Account status পাওয়া যায়নি। আবার চেষ্টা করুন।");return}
-  updateAuth(data.session);
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error)throw error;
+   updateAuth(data?.session||null);
+  }catch(e){updateAuth(null);statusText("faiAuthStatus","Sign in status পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।")}
+ }
+ async function requireSession(statusId){
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error)throw error;
+   if(!data?.session){statusText(statusId,"আগে Sign in করুন।");statusText("faiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return null}
+   return data.session;
+  }catch(e){statusText(statusId,"Sign in status যাচাই করা যায়নি। পেজ Refresh করে আবার চেষ্টা করুন।");return null}
  }
  client.auth.onAuthStateChange((_event,session)=>updateAuth(session));
  refreshAuth();
@@ -434,7 +447,8 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   const prompt=$("faiPromptInput").value.trim(),agent=$("faiMode").value,btn=$("faiRun");
   if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
   if(prompt.length>4000){statusText("faiRunStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
-  const {data:{session}}=await client.auth.getSession();
+  const session=await requireSession("faiRunStatus");
+  if(!session)return;
   if(!session){statusText("faiRunStatus","আগে Sign in করুন।");statusText("faiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return}
   setBusy(btn,true,"AI দিয়ে উত্তর তৈরি");
   statusText("faiRunStatus","AI আপনার নির্দেশনা বিশ্লেষণ করছে…");
@@ -446,7 +460,8 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   const prompt=$("faiPromptInput").value.trim(),btn=$("faiCollabRun");
   if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
   if(prompt.length>4000){statusText("faiRunStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
-  const {data:{session}}=await client.auth.getSession();
+  const session=await requireSession("faiRunStatus");
+  if(!session)return;
   if(!session){statusText("faiRunStatus","আগে Sign in করুন।");return}
   setBusy(btn,true,"🎨 Design + Coding সহযোগী কাজ");
   statusText("faiRunStatus","Design Assistant প্রথমে পরিকল্পনা তৈরি করছে…");
@@ -460,13 +475,31 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   }catch(e){statusText("faiRunStatus",friendlyError(e,e.data))}
   finally{setBusy(btn,false,"🎨 Design + Coding সহযোগী কাজ")}
  };
+ $("faiCopyAnswer").onclick=async()=>{
+  const value=$("faiAnswer").value;
+  if(!value){statusText("faiRunStatus","Copy করার মতো AI উত্তর নেই।");return}
+  try{await navigator.clipboard.writeText(value);statusText("faiRunStatus","AI উত্তর Copy হয়েছে।")}
+  catch(e){$("faiAnswer").select();statusText("faiRunStatus","উত্তর নির্বাচন করা হয়েছে; Copy করুন।")}
+ };
+ $("faiTestConnection").onclick=async()=>{
+  const session=await requireSession("faiRunStatus");if(!session)return;
+  const btn=$("faiTestConnection");setBusy(btn,true,"AI সংযোগ পরীক্ষা হচ্ছে…");
+  statusText("faiRunStatus","Supabase Edge Function ও AI provider পরীক্ষা করা হচ্ছে…");
+  try{
+   const answer=await invokeAgent("gig","শুধু এই বাক্যটি লিখুন: Fiverr AI connection OK");
+   $("faiAnswer").value=answer;
+   statusText("faiRunStatus","সংযোগ সফল: Fiverr AI Assistant উত্তর দিয়েছে। এখন Agent নির্বাচন করে কাজ দিন।");
+  }catch(e){statusText("faiRunStatus",friendlyError(e,e.data)+" · Function status: "+(e.status||"অজানা"))}
+  finally{setBusy(btn,false,"🔌 AI সংযোগ পরীক্ষা")}
+ };
  $("faiClear").onclick=()=>{$("faiPromptInput").value="";$("faiAnswer").value="";$("faiPromptCount").textContent="0 / 4000";statusText("faiRunStatus","ফর্ম পরিষ্কার করা হয়েছে।")};
 
  $("hubAiRun").onclick=async()=>{
   const prompt=$("hubAiPrompt").value.trim(),agent=$("hubAiMode").value,btn=$("hubAiRun");
   if(!prompt){statusText("hubAiStatus","আগে নির্দেশনা লিখুন।");return}
   if(prompt.length>4000){statusText("hubAiStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
-  const {data:{session}}=await client.auth.getSession();
+  const session=await requireSession("hubAiStatus");
+  if(!session)return;
   if(!session){statusText("hubAiStatus","Main AI Agent ব্যবহার করতে আগে Fiverr Assistant অংশে Sign in করুন।");statusText("hubAiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return}
   setBusy(btn,true,"AI Agent-কে কাজ দাও");
   statusText("hubAiStatus","AI আপনার নির্দেশনা বিশ্লেষণ করছে…");
