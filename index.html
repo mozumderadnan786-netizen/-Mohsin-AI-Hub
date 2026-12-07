@@ -102,6 +102,24 @@
 <label class="notice" for="faGigDraft">Gig Description Draft</label><textarea id="faGigDraft" class="field" rows="8" placeholder="তৈরি করা Gig description এখানে"></textarea>
 <div class="row"><button id="faMakeGig" type="button">Gig Draft তৈরি</button><button id="faCopyGig" type="button" style="background:#26364d;color:#eef5ff">Copy Gig</button></div>
 </div>
+<div class="panel" id="faGigGrowthKit">
+<h2>📦 Gig SEO, Packages & FAQ Builder</h2>
+<p class="notice">নিজের প্রকৃত সার্ভিস, কাজের পরিধি ও সক্ষমতা অনুযায়ী তথ্য দাও। মূল্য ও ডেলিভারি নিজে নির্ধারণ করবে—এখানে আয় বা র‍্যাঙ্কিংয়ের নিশ্চয়তা নেই।</p>
+<label class="notice" for="faKeywords">প্রাসঙ্গিক Keywords (কমা দিয়ে আলাদা)</label><input id="faKeywords" class="field" maxlength="300" placeholder="যেমন: short video editing, captions, reels">
+<label class="notice" for="faBasicPrice">Basic Package Price</label><input id="faBasicPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faBasicScope">Basic Package-এ কী থাকবে</label><input id="faBasicScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faBasicDays">Basic Delivery Time</label><input id="faBasicDays" class="field" maxlength="30" placeholder="যেমন: ২ days">
+<label class="notice" for="faStandardPrice">Standard Package Price</label><input id="faStandardPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faStandardScope">Standard Package-এ কী থাকবে</label><input id="faStandardScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faStandardDays">Standard Delivery Time</label><input id="faStandardDays" class="field" maxlength="30" placeholder="যেমন: ৩ days">
+<label class="notice" for="faPremiumPrice">Premium Package Price</label><input id="faPremiumPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faPremiumScope">Premium Package-এ কী থাকবে</label><input id="faPremiumScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faPremiumDays">Premium Delivery Time</label><input id="faPremiumDays" class="field" maxlength="30" placeholder="যেমন: ৫ days">
+<button id="faBuildGrowth" type="button">SEO + Packages + FAQ তৈরি</button>
+<label class="notice" for="faGrowthOutput">Gig Growth Kit Draft</label><textarea id="faGrowthOutput" class="field" rows="14" readonly placeholder="SEO, Package ও FAQ এখানে তৈরি হবে"></textarea>
+<div class="row"><button id="faCopyGrowth" type="button" style="background:#26364d;color:#eef5ff">Copy Growth Kit</button><button id="faSaveDraft" type="button">Draft সংরক্ষণ</button><button id="faLoadDraft" type="button" style="background:#26364d;color:#eef5ff">Draft লোড</button></div>
+<p class="notice" id="faDraftStatus" aria-live="polite">Draft এই ডিভাইসের browser storage-এ থাকবে।</p>
+</div>
 <div class="panel">
 <h2>📈 Profile Improvement Checklist</h2>
 <p class="notice">তোমার Dashboard-এ Profile Strength ১০/১২ দেখা গেছে। কোন দুটি বিষয় বাকি আছে তা Fiverr-এর Profile Strength / Complete Profile অংশে দেখে এখানে টিক দাও।</p>
@@ -247,6 +265,34 @@ $('restoreVault').onchange=async ev=>{if(!key)return;const file=ev.target.files[
   $('faGigDraft').value='Are you looking for reliable '+service.toLowerCase()+'?\n\nI can help '+(aud?' '+aud:'your business')+' with: '+title+'.\n\nWhat you will receive:\n'+inc.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>'• '+x).join('\n')+'\n\nPlease contact me before ordering so we can confirm the project scope, requirements, and delivery timeline. I will communicate clearly and work carefully according to the agreed brief.\n\nNote: Please review the final requirements and provide any reference materials before the order starts.';
  };
  $('faCopyReply').onclick=()=>copy('faReply');$('faCopyGig').onclick=()=>copy('faGigDraft');$('faCopyPrompt').onclick=()=>copy('faPrompt');
+ $('faBuildGrowth').onclick=()=>{
+  const keywords=[...new Set($('faKeywords').value.split(',').map(x=>x.trim()).filter(Boolean))].slice(0,5);
+  const packs=[
+   ['Basic',$('faBasicPrice').value.trim(),$('faBasicScope').value.trim(),$('faBasicDays').value.trim()],
+   ['Standard',$('faStandardPrice').value.trim(),$('faStandardScope').value.trim(),$('faStandardDays').value.trim()],
+   ['Premium',$('faPremiumPrice').value.trim(),$('faPremiumScope').value.trim(),$('faPremiumDays').value.trim()]
+  ];
+  if(!keywords.length||packs.some(p=>!p[1]||!p[2]||!p[3])){$('faDraftStatus').textContent='Keyword এবং তিনটি package-এর price, scope ও delivery time পূরণ করো।';return}
+  const title=$('faTitle').value.trim()||$('faService').value;
+  const packageText=packs.map(p=>p[0]+' Package\\nPrice: '+p[1]+'\\nIncludes: '+p[2]+'\\nDelivery: '+p[3]).join('\\n\\n');
+  const faq=['Q: What do you need to get started?\\nA: Please share your brief, required content, preferred style and reference files.','Q: Can you customize a package?\\nA: Message me before ordering so we can confirm the scope.','Q: Are revisions included?\\nA: Revision terms will be confirmed in the selected package.','Q: When will you deliver?\\nA: Delivery follows the timeline stated in the selected package.'].join('\\n\\n');
+  $('faGrowthOutput').value='GIG TITLE IDEA\\n'+title+' | '+keywords.slice(0,2).join(' ')+'\\n\\nSEO KEYWORD IDEAS (review before use)\\n'+keywords.map((k,i)=>(i+1)+'. '+k).join('\\n')+'\\n\\nPACKAGES\\n'+packageText+'\\n\\nFAQ DRAFT\\n'+faq+'\\n\\nBefore publishing, confirm tags accurately describe your service and verify scope, revision limits and delivery expectations.';
+  $('faDraftStatus').textContent='Growth Kit তৈরি হয়েছে। ব্যবহারের আগে যাচাই করো।';
+ };
+ $('faCopyGrowth').onclick=()=>copy('faGrowthOutput');
+ const draftKey='mah_fiverr_draft_v1';
+ $('faSaveDraft').onclick=()=>{
+  const ids=['faBasicPrice','faBasicScope','faBasicDays','faStandardPrice','faStandardScope','faStandardDays','faPremiumPrice','faPremiumScope','faPremiumDays'];
+  const data={gig:$('faGigDraft').value,reply:$('faReply').value,growth:$('faGrowthOutput').value,keywords:$('faKeywords').value,packages:ids.map(id=>$(id).value),savedAt:new Date().toISOString()};
+  try{localStorage.setItem(draftKey,JSON.stringify(data));$('faDraftStatus').textContent='Gig, Reply ও Growth Kit Draft সংরক্ষিত হয়েছে।'}catch(e){$('faDraftStatus').textContent='Storage পূর্ণ বা unavailable; Draft সংরক্ষণ হয়নি।'}
+ };
+ $('faLoadDraft').onclick=()=>{
+  try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(!d){$('faDraftStatus').textContent='কোনো Draft পাওয়া যায়নি।';return}
+   $('faGigDraft').value=d.gig||'';$('faReply').value=d.reply||'';$('faGrowthOutput').value=d.growth||'';$('faKeywords').value=d.keywords||'';
+   ['faBasicPrice','faBasicScope','faBasicDays','faStandardPrice','faStandardScope','faStandardDays','faPremiumPrice','faPremiumScope','faPremiumDays'].forEach((id,i)=>$(id).value=(d.packages||[])[i]||'');
+   $('faDraftStatus').textContent='সংরক্ষিত Draft লোড হয়েছে।';
+  }catch(e){$('faDraftStatus').textContent='Draft পড়া যায়নি।'}
+ };
  const checks=['faProfile1','faProfile2','faProfile3','faProfile4'];
  const updateCount=()=>{$('faProfileCount').textContent=checks.filter(id=>$(id).checked).length+'/4 সম্পন্ন'};
  checks.forEach(id=>$(id).onchange=updateCount);updateCount();
