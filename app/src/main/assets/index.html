@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Mohsin AI Hub — আপনার AI tools এক জায়গায়"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Mohsin AI Hub</title><script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleDrive()"></script>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Mohsin AI Hub — আপনার AI tools এক জায়গায়"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/jpeg" href="logo-96.jpg"><link rel="apple-touch-icon" href="logo-96.jpg"><title>Mohsin AI Hub</title><script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleDrive()"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--line:#26364d;--muted:#9aabc1;--text:#eef5ff;--accent:#64d7bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#19324a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#09201c;font-weight:700}.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#64d7bd,#6da8ff);display:grid;place-items:center;color:#071721;font-weight:900;font-size:19px}.muted{color:var(--muted)}h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 12px}.panel{background:#131f31eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}.hero{padding:24px;background:linear-gradient(120deg,#16394a,#18253b);border-color:#31566b}.hero p{line-height:1.6;color:#c4d5e6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{display:block;text-decoration:none;color:var(--text);background:#1a2a40;border:1px solid #30435b;border-radius:14px;padding:15px;min-height:94px}.tile b{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#24344b;color:#dce9f7}.tabs button.active{background:var(--accent);color:#09201c}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #40536d;background:#0d1726;color:white;margin:8px 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:13px;color:#b7c6d9;line-height:1.55}.danger{background:#59313a;color:#ffe4e8}.photo{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#8294aa;font-size:12px;margin-top:28px}
-</style></head><body><main class="wrap">
-<header class="top"><div class="logo">MA</div><div><h1>Mohsin AI Hub</h1><div class="muted">আপনার AI workspace</div></div></header>
-<section id="lock" class="panel hidden"><h2 id="lockTitle">🔐 নিরাপদ প্রবেশ</h2><p class="muted" id="lockText">৬ ডিজিটের PIN দিন</p><input id="pin" class="field" inputmode="numeric" maxlength="6" type="password" placeholder="৬ ডিজিটের PIN"><button id="unlock">প্রবেশ করুন</button><p id="lockMsg" class="notice"></p></section>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--line:#26364d;--muted:#9aabc1;--text:#eef5ff;--accent:#f2b84b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#19324a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#09201c;font-weight:700}.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:1px solid #d9a441;box-shadow:0 0 18px #f2b84b44}.pin-logo{display:block;width:120px;height:120px;object-fit:cover;border-radius:50%;margin:4px auto 18px;border:2px solid #d9a441;box-shadow:0 0 28px #f2b84b44}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #6a5730;border-radius:999px;background:#332914;color:#ffe3a1;font-size:12px;font-weight:700}.counter{display:block;text-align:right;color:#9aabc1;font-size:12px;margin:-5px 0 10px}.agent-actions{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0}.agent-actions button{flex:1;min-width:130px}.agent-note{padding:10px 12px;border:1px solid #35445a;border-radius:12px;background:#101c2c;margin:10px 0;line-height:1.5}.muted{color:var(--muted)}h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 12px}.panel{background:#131f31eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}.hero{padding:24px;background:linear-gradient(120deg,#16394a,#18253b);border-color:#31566b}.hero p{line-height:1.6;color:#c4d5e6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{display:block;text-decoration:none;color:var(--text);background:#1a2a40;border:1px solid #30435b;border-radius:14px;padding:15px;min-height:94px}.tile b{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#24344b;color:#dce9f7}.tabs button.active{background:var(--accent);color:#09201c}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #40536d;background:#0d1726;color:white;margin:8px 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.notice{font-size:13px;color:#b7c6d9;line-height:1.55}.danger{background:#59313a;color:#ffe4e8}.photo{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#8294aa;font-size:12px;margin-top:28px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main class="wrap">
+<header class="top"><img class="logo" src="logo-96.jpg" alt="Mohsin AI Hub logo" width="48" height="48"><div><h1>Mohsin AI Hub</h1><div class="muted">আপনার AI workspace</div></div></header>
+<section id="lock" class="panel hidden"><img class="pin-logo" src="logo-96.jpg" alt="Mohsin AI Hub" width="120" height="120"><h2 id="lockTitle">🔐 নিরাপদ প্রবেশ</h2><p class="muted" id="lockText">৬ ডিজিটের PIN দিন</p><input id="pin" class="field" inputmode="numeric" maxlength="6" type="password" placeholder="৬ ডিজিটের PIN"><button id="unlock">প্রবেশ করুন</button><p id="lockMsg" class="notice"></p></section>
 <div id="app">
 <section class="panel hero"><h2>স্বাগতম Mohsin AI Hub-এ</h2><p>জনপ্রিয় AI সেবাগুলো এক জায়গা থেকে খুলুন। এই সংস্করণটি একটি ওয়েব অ্যাপ; AI-তে কথোপকথন সংশ্লিষ্ট সেবার নিজস্ব ওয়েবসাইটে হবে।</p></section>
-<div class="tabs"><button class="active" data-tab="home">হোম</button><button data-tab="management">🗂️ Management</button><button data-tab="store">🛍️ Online Store</button><button data-tab="income">💼 Income Sources</button><button data-tab="tools">AI Tools</button><button data-tab="social">💬 Social Connect</button><button data-tab="vault">Important Photos</button><button data-tab="pdfreader">📄 Free PDF Reader</button><button data-tab="photoalbum">🖼️ Photo Album</button><button data-tab="settings">Settings</button><button data-tab="bdservices">🇧🇩 বাংলাদেশ সেবা</button></div>
-<section id="home" class="view panel"><h2>দ্রুত প্রবেশ</h2><div class="grid"><a class="tile" href="store/index.html" target="_blank" rel="noopener"><b>🛍️ Mohsin Adnan Online Store</b><span>UAE Online Store ↗</span></a><a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>🤖 ChatGPT</b><span>AI assistant</span></a><a class="tile" href="https://claude.ai/" target="_blank" rel="noopener"><b>✳️ Claude</b><span>Writing & reasoning</span></a><a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener"><b>💎 Gemini</b><span>Google AI</span></a><a class="tile" href="https://www.canva.com/" target="_blank" rel="noopener"><b>🎨 Canva</b><span>Design tools</span></a><a class="tile" href="https://phototext.com/" target="_blank" rel="noopener"><b>🖼️ PhotoText</b><span>Photo text editor ↗</span></a><a class="tile" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.hihonor.hnofficelauncher;end" rel="noopener"><b>📄 HONOR Docs</b><span>ফোনের HONOR Docs অ্যাপ খুলুন ↗</span></a><a class="tile" href="https://www.scribd.com/" target="_blank" rel="noopener"><b>📚 Scribd · Free Basic</b><span>বিনামূল্যে browse ও read · Download-এ subscription লাগতে পারে ↗</span></a><a class="tile" href="https://mail.yahoo.com/" target="_blank" rel="noopener"><b>📧 Yahoo Mail</b><span>mohsin.adnan88@yahoo.com</span></a></div></section>
+<div class="tabs"><button class="active" data-tab="home">হোম</button><button data-tab="management">🗂️ Management</button><button data-tab="store">🛍️ Online Store</button><button data-tab="income">💼 Income Sources</button><button data-tab="fiverr">🚀 Fiverr Assistant</button><button data-tab="tools">AI Tools</button><button data-tab="social">💬 Social Connect</button><button data-tab="vault">Important Photos</button><button data-tab="pdfreader">📄 Free PDF Reader</button><button data-tab="photoalbum">🖼️ Photo Album</button><button data-tab="settings">Settings</button><button data-tab="bdservices">🇧🇩 বাংলাদেশ সেবা</button></div>
+<section id="home" class="view panel"><h2>দ্রুত প্রবেশ</h2><div class="grid"><a class="tile" href="#fiverr" data-tab="fiverr"><b>🚀 Fiverr Assistant</b><span>Design Agent · Coding Agent · Client Reply · Gig Draft</span></a><a class="tile" href="store/index.html" target="_blank" rel="noopener"><b>🛍️ Mohsin Adnan Online Store</b><span>UAE Online Store ↗</span></a><a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>🤖 ChatGPT</b><span>AI assistant</span></a><a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener"><b>💎 Gemini</b><span>Google AI</span></a><a class="tile" href="https://www.canva.com/" target="_blank" rel="noopener"><b>🎨 Canva</b><span>Design tools</span></a><a class="tile" href="https://phototext.com/" target="_blank" rel="noopener"><b>🖼️ PhotoText</b><span>Photo text editor ↗</span></a><a class="tile" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.hihonor.hnofficelauncher;end" rel="noopener"><b>📄 HONOR Docs</b><span>ফোনের HONOR Docs অ্যাপ খুলুন ↗</span></a><a class="tile" href="https://www.scribd.com/" target="_blank" rel="noopener"><b>📚 Scribd · Free Basic</b><span>বিনামূল্যে browse ও read · Download-এ subscription লাগতে পারে ↗</span></a><a class="tile" href="https://mail.yahoo.com/" target="_blank" rel="noopener"><b>📧 Yahoo Mail</b><span>mohsin.adnan88@yahoo.com</span></a></div></section>
 <section id="income" class="view panel hidden"><h2>💼 Income Sources · অনলাইন কাজের প্ল্যাটফর্ম</h2><p class="notice">পরিচিত প্ল্যাটফর্মের অফিসিয়াল ওয়েবসাইট ও অ্যাপের লিংক। কাজ পাওয়া বা আয় নিশ্চিত নয়—নিজের দক্ষতা, যোগ্যতা, বয়সের নিয়ম এবং পেমেন্ট শর্ত আগে যাচাই করুন।</p><div class="panel" style="margin-top:16px"><h2>🚀 আজ থেকেই শুরু করার পরিকল্পনা</h2><p class="notice">প্রথম লক্ষ্য আয় নিশ্চিত করা নয়—৭ দিনে একটি ছোট, ভালো মানের কাজের নমুনা তৈরি করা। কোনো কাজের জন্য আগে টাকা জমা দেবে না।</p><div class="grid"><div class="tile"><b>🎬 ১) মোবাইল ভিডিও এডিটিং</b><span>CapCut দিয়ে ৩টি ১৫–৩০ সেকেন্ডের sample reel বানাও: product showcase, subtitle edit, before/after edit। নিজের বা অনুমতিপ্রাপ্ত ফুটেজ ব্যবহার করবে।</span></div><div class="tile"><b>🎨 ২) Canva ডিজাইন</b><span>৩টি sample বানাও: social media post, restaurant menu, product poster। নিজের portfolio-তে রাখো।</span></div><div class="tile"><b>🛍️ ৩) Online Store সহায়তা</b><span>পণ্যের ছবি সাজানো, বাংলা/ইংরেজি description লেখা ও catalogue layout-এর demo তৈরি করো।</span></div></div><h2 style="margin-top:18px">📅 ৭ দিনের শুরু</h2><p class="notice">দিন ১: একটি skill বেছে নাও · দিন ২–৩: ২টি sample তৈরি · দিন ৪: আরও ১টি sample · দিন ৫: portfolio folder সাজাও · দিন ৬: পরিচিত/পরিবারের বিশ্বস্ত কারও মতামত নাও · দিন ৭: অভিভাবকের তত্ত্বাবধানে নিরাপদভাবে ছোট কাজের সুযোগ যাচাই করো।</p><h2 style="margin-top:18px">🧭 তোমার কাজের পথ</h2><p class="notice">তুমি CapCut ও Canva দিয়ে শুরু করতে পারো। Electrical, AC, plumbing বা maintenance-এর মতো বাস্তব কাজের ক্ষেত্রে বয়স, স্থানীয় শ্রম আইন, প্রশিক্ষণ ও নিরাপত্তা মেনে চলবে; কোনো ঝুঁকিপূর্ণ কাজ নিজে করবে না। প্রয়োজন হলে অভিভাবক/যোগ্য প্রাপ্তবয়স্কের তত্ত্বাবধান নেবে।</p><p class="notice">বয়স ও প্ল্যাটফর্ম নীতি: Upwork-এ ১৮ বছর বা দেশের প্রাপ্তবয়স্কতার বয়স—যেটি বেশি—প্রয়োজন। Fiverr-এ ১৩–১৭ বছর বয়সীরা কেবল অভিভাবকের মালিকানাধীন ও পরিচালিত অ্যাকাউন্টে তাঁর অনুমতি ও তত্ত্বাবধানে অংশ নিতে পারে। বয়স লুকিয়ে অ্যাকাউন্ট খুলবে না।</p><p class="notice">⚠️ আয়, ক্লায়েন্ট বা কাজ পাওয়ার নিশ্চয়তা নেই। OTP, পাসওয়ার্ড, ব্যাংক PIN, পরিচয়পত্র বা ব্যক্তিগত ছবি অপরিচিত কাউকে দেবে না।</p></div><div class="panel" id="incomeManager" style="margin-top:16px">
 <h2>📊 AI Agent Income Manager</h2>
 <p class="notice">AI দিয়ে কাজের খসড়া, ডিজাইন, ভিডিও ও ক্যাটালগ তৈরি করতে সহায়তা নাও। ক্লায়েন্ট, কাজ, পেমেন্ট ও লাভ এখানে নিজে নথিভুক্ত করবে। এটি স্বয়ংক্রিয়ভাবে ক্লায়েন্ট আনে না বা পেমেন্ট গ্রহণ করে না। তথ্য এই ব্রাউজার/ডিভাইসেই থাকবে।</p>
@@ -68,7 +68,98 @@
 <button id="mgReport" type="button" style="margin-top:10px;background:#26364d;color:#eef5ff">Management CSV রিপোর্ট</button>
 </div>
 <p class="notice">এখানে ক্লায়েন্টের ফোন নম্বর, ইমেইল, ঠিকানা, OTP, পাসওয়ার্ড, ব্যাংক বা কার্ডের তথ্য রাখবে না। প্রকৃত কাজ, চুক্তি ও পেমেন্ট বিশ্বস্ত প্রাপ্তবয়স্কের তত্ত্বাবধানে পরিচালনা করবে।</p>
-</section><section id="store" class="view panel hidden"><h2>🛍️ Mohsin Adnan Online Store</h2><p class="notice">UAE storefront · স্টোরটি AI Hub-এর ভেতরেই চালু হবে। পণ্য ও অর্ডারের বর্তমান ফিচারগুলো ডেমো/কনফিগারেশন-নির্ভর।</p><iframe title="Mohsin Adnan Online Store" src="store/index.html" loading="lazy" style="width:100%;height:1150px;border:1px solid #30435b;border-radius:14px;background:#fff"></iframe><p class="notice"><a href="store/index.html" target="_blank" rel="noopener" style="color:#64d7bd">স্টোর আলাদা ট্যাবে খুলুন ↗</a></p></section><section id="tools" class="view panel hidden"><h2>AI Tools</h2><div class="grid"><a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>ChatGPT</b><span>Open service ↗</span></a><a class="tile" href="https://claude.ai/" target="_blank" rel="noopener"><b>Claude</b><span>Open service ↗</span></a><a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener"><b>Gemini</b><span>Open service ↗</span></a><a class="tile" href="https://www.perplexity.ai/" target="_blank" rel="noopener"><b>Perplexity</b><span>Open service ↗</span></a><a class="tile" href="https://www.capcut.com/" target="_blank" rel="noopener"><b>CapCut</b><span>Video editing ↗</span></a><a class="tile" href="https://www.canva.com/" target="_blank" rel="noopener"><b>Canva</b><span>Design ↗</span></a><a class="tile" href="https://phototext.com/" target="_blank" rel="noopener"><b>🖼️ PhotoText</b><span>Edit text in photos ↗</span></a><a class="tile" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.hihonor.hnofficelauncher;end" rel="noopener"><b>📄 HONOR Docs</b><span>ডকুমেন্ট তৈরি, সম্পাদনা ও PDF ↗</span></a><a class="tile" href="https://www.scribd.com/" target="_blank" rel="noopener"><b>📚 Scribd · Free Basic</b><span>বিনামূল্যে browse ও read · Download-এ subscription লাগতে পারে ↗</span></a><a class="tile" href="https://mail.yahoo.com/" target="_blank" rel="noopener"><b>📧 Yahoo Mail</b><span>mohsin.adnan88@yahoo.com · Open mail ↗</span></a></div></section>
+</section><section id="fiverr" class="view panel hidden">
+<h2>🚀 Fiverr Assistant · Mohsin AI Hub</h2><p class="notice">শুরু করার নিয়ম: (১) Cloud AI-এর জন্য Sign in/Create account, (২) Agent বেছে কাজ লিখে “AI দিয়ে উত্তর তৈরি”, (৩) ফলাফল কপি করে নিজে যাচাই। Fiverr-এ কোনো কাজ স্বয়ংক্রিয়ভাবে প্রকাশ বা পাঠানো হয় না।</p>
+<p class="notice">Fiverr-এর কাজের জন্য খসড়া ও পরিকল্পনা তৈরি করো। এই মডিউল তোমার লেখা তথ্য থেকে Draft বানায়; এটি Fiverr-এ লগইন, মেসেজ পাঠানো, Gig প্রকাশ বা অর্ডার পরিবর্তন করে না। সংবেদনশীল তথ্য লিখবে না।</p>
+<div class="panel" id="fiverrCloudAI">
+<h2>🔐 Fiverr AI Login & Cloud Assistant</h2>
+<p class="notice">Cloud AI Agent চালাতে Supabase email account দিয়ে Sign in করো। নতুন হলে Create account চাপো এবং email confirmation সম্পন্ন করো। Sign in না করেও নিচের Client Reply ও Gig Draft Builder ব্যবহার করা যাবে।</p>
+<label class="notice" for="faiEmail">Email</label><input id="faiEmail" class="field" type="email" autocomplete="email" maxlength="254" placeholder="তোমার email">
+<label class="notice" for="faiPassword">Password</label><input id="faiPassword" class="field" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="কমপক্ষে ৮ অক্ষর">
+<div class="row"><button id="faiGoogleSignIn" type="button" style="background:#fff;color:#202124">Continue with Google</button><button id="faiSignIn" type="button">Sign in</button><button id="faiSignUp" type="button" style="background:#26364d;color:#eef5ff">Create account</button><button id="faiSignOut" type="button" class="danger hidden">Sign out</button></div><p class="notice">Google Sign-in-এর জন্য Supabase Authentication → Providers-এ Google চালু এবং GitHub Pages URL-টি Redirect URLs-এ অনুমোদিত থাকতে হবে।</p><p class="notice">Sign in সফল হলে ৯টি Agent পাওয়া যাবে: Gig, Client Reply, SEO, Pricing, Proposal, Portfolio, Design, Coding ও Quality Review।</p>
+<p class="notice" id="faiAuthStatus" aria-live="polite">AI সংযুক্ত নয়, Sign in করুন</p>
+<div id="faiWorkspace" class="hidden">
+<label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="gig">🚀 Fiverr Gig Builder Agent</option><option value="clientreply">💬 Client Reply Agent</option><option value="seo">🔎 Gig SEO & Keywords Agent</option><option value="pricing">💰 Pricing & Package Agent</option><option value="proposal">📝 Proposal Agent</option><option value="portfolio">🖼️ Portfolio Coach Agent</option><option value="fiverrdesign">🎨 Design Agent</option><option value="fiverrcoding">💻 Coding Agent</option><option value="quality">✅ Quality Review Agent</option></select>
+<label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="4000" placeholder="উদাহরণ: আমার Canva social media design সার্ভিসের জন্য Fiverr gig title, description, ৫টি FAQ ও ৩টি package draft তৈরি করো। নিজের অভিজ্ঞতা বানিয়ে লিখবে না."></textarea><span id="faiPromptCount" class="counter">0 / 4000</span>
+<div class="agent-actions"><button id="faiRun" type="button">AI দিয়ে উত্তর তৈরি</button><button id="faiTestConnection" type="button" style="background:#176b57;color:#fff">🔌 AI সংযোগ পরীক্ষা</button><button id="faiCollabRun" type="button" style="background:#29465c;color:#eef5ff">🎨 Design + Coding সহযোগী কাজ</button><button id="faiCopyAnswer" type="button" style="background:#26364d;color:#eef5ff">উত্তর Copy</button><button id="faiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
+<label class="notice" for="faiAnswer">AI উত্তর</label><textarea id="faiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
+<p class="notice" id="faiRunStatus" aria-live="polite"></p>
+</div>
+</div>
+<div class="panel" id="fiverrAssistant">
+<h2>💬 Client Reply Draft · Sign in ছাড়াই ব্যবহার</h2>
+<label class="notice" for="faTone">উত্তরের ধরন</label><select id="faTone" class="field"><option value="professional">Professional & polite</option><option value="friendly">Friendly & concise</option><option value="clarify">Ask for project details</option><option value="delivery">Delivery update</option></select>
+<label class="notice" for="faClientMsg">ক্লায়েন্টের মেসেজ (গোপন তথ্য বাদ দিয়ে)</label><textarea id="faClientMsg" class="field" rows="3" placeholder="ক্লায়েন্ট কী বলেছেন?"></textarea>
+<label class="notice" for="faReply">Reply Draft</label><textarea id="faReply" class="field" rows="5" placeholder="তৈরি করা উত্তর এখানে দেখা যাবে"></textarea>
+<div class="row"><button id="faMakeReply" type="button">Reply Draft তৈরি</button><button id="faCopyReply" type="button" style="background:#26364d;color:#eef5ff">Copy Reply</button></div>
+</div>
+<div class="panel">
+<h2>🧩 Gig Description Builder · Sign in ছাড়াই ব্যবহার</h2>
+<label class="notice" for="faService">সার্ভিস</label><select id="faService" class="field"><option>CapCut Video Editing</option><option>Canva Graphic Design</option><option>Product Photo Editing</option><option>Social Media Content Design</option><option>Other digital service</option></select>
+<label class="notice" for="faTitle">Gig-এর মূল শিরোনাম / কাজ</label><input id="faTitle" class="field" maxlength="100" placeholder="যেমন: Short product video editing">
+<label class="notice" for="faAudience">টার্গেট ক্লায়েন্ট</label><input id="faAudience" class="field" maxlength="100" placeholder="যেমন: small business owners">
+<label class="notice" for="faIncludes">কী কী ডেলিভারি দেবে</label><textarea id="faIncludes" class="field" rows="3" placeholder="যেমন: ১টি ৩০ সেকেন্ড ভিডিও, captions, ১ revision"></textarea>
+<label class="notice" for="faGigDraft">Gig Description Draft</label><textarea id="faGigDraft" class="field" rows="8" placeholder="তৈরি করা Gig description এখানে"></textarea>
+<div class="row"><button id="faMakeGig" type="button">Gig Draft তৈরি</button><button id="faCopyGig" type="button" style="background:#26364d;color:#eef5ff">Copy Gig</button></div>
+</div>
+<div class="panel" id="faGigGrowthKit">
+<h2>📦 Gig SEO, Packages & FAQ Builder</h2>
+<p class="notice">নিজের প্রকৃত সার্ভিস, কাজের পরিধি ও সক্ষমতা অনুযায়ী তথ্য দাও। মূল্য ও ডেলিভারি নিজে নির্ধারণ করবে—এখানে আয় বা র‍্যাঙ্কিংয়ের নিশ্চয়তা নেই।</p>
+<label class="notice" for="faKeywords">প্রাসঙ্গিক Keywords (কমা দিয়ে আলাদা)</label><input id="faKeywords" class="field" maxlength="300" placeholder="যেমন: short video editing, captions, reels">
+<label class="notice" for="faBasicPrice">Basic Package Price</label><input id="faBasicPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faBasicScope">Basic Package-এ কী থাকবে</label><input id="faBasicScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faBasicDays">Basic Delivery Time</label><input id="faBasicDays" class="field" maxlength="30" placeholder="যেমন: ২ days">
+<label class="notice" for="faStandardPrice">Standard Package Price</label><input id="faStandardPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faStandardScope">Standard Package-এ কী থাকবে</label><input id="faStandardScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faStandardDays">Standard Delivery Time</label><input id="faStandardDays" class="field" maxlength="30" placeholder="যেমন: ৩ days">
+<label class="notice" for="faPremiumPrice">Premium Package Price</label><input id="faPremiumPrice" class="field" maxlength="40" placeholder="নিজের মূল্য লিখুন">
+<label class="notice" for="faPremiumScope">Premium Package-এ কী থাকবে</label><input id="faPremiumScope" class="field" maxlength="180" placeholder="ডেলিভারির বিবরণ">
+<label class="notice" for="faPremiumDays">Premium Delivery Time</label><input id="faPremiumDays" class="field" maxlength="30" placeholder="যেমন: ৫ days">
+<button id="faBuildGrowth" type="button">SEO + Packages + FAQ তৈরি</button>
+<label class="notice" for="faGrowthOutput">Gig Growth Kit Draft</label><textarea id="faGrowthOutput" class="field" rows="14" readonly placeholder="SEO, Package ও FAQ এখানে তৈরি হবে"></textarea>
+<div class="row"><button id="faCopyGrowth" type="button" style="background:#26364d;color:#eef5ff">Copy Growth Kit</button><button id="faSaveDraft" type="button">Draft সংরক্ষণ</button><button id="faLoadDraft" type="button" style="background:#26364d;color:#eef5ff">Draft লোড</button></div>
+<p class="notice" id="faDraftStatus" aria-live="polite">Draft এই ডিভাইসের browser storage-এ থাকবে।</p>
+</div>
+<div class="panel">
+<h2>📈 Profile Improvement Checklist</h2>
+<p class="notice">তোমার Dashboard-এ Profile Strength ১০/১২ দেখা গেছে। কোন দুটি বিষয় বাকি আছে তা Fiverr-এর Profile Strength / Complete Profile অংশে দেখে এখানে টিক দাও।</p>
+<label class="row"><input type="checkbox" id="faProfile1"> Profile photo ও পরিচিতি সম্পূর্ণ</label>
+<label class="row"><input type="checkbox" id="faProfile2"> Skills ও language সঠিকভাবে যোগ করা</label>
+<label class="row"><input type="checkbox" id="faProfile3"> Portfolio-তে নিজের কাজের নমুনা যোগ করা</label>
+<label class="row"><input type="checkbox" id="faProfile4"> Fiverr-এর দেখানো বাকি profile requirement পূরণ</label>
+<p class="notice" id="faProfileCount">0/4 সম্পন্ন</p>
+</div>
+<div class="panel">
+<h2>🗂️ Portfolio & Order Planner</h2>
+<label class="notice" for="faPortfolio">Portfolio-তে যোগ করার নমুনা/কাজের পরিকল্পনা</label><textarea id="faPortfolio" class="field" rows="3" placeholder="যেমন: ৩টি sample reel, ২টি Canva poster"></textarea>
+<label class="notice" for="faOrder">Order / Follow-up Note (ব্যক্তিগত তথ্য ছাড়া)</label><textarea id="faOrder" class="field" rows="3" placeholder="যেমন: Client A · draft review due Friday"></textarea>
+<div class="row"><button id="faSaveNotes" type="button">নোট সংরক্ষণ</button><button id="faLoadNotes" type="button" style="background:#26364d;color:#eef5ff">Saved Notes দেখুন</button></div>
+<p class="notice" id="faNotesStatus">নোট এই ডিভাইসের browser storage-এ থাকবে।</p>
+</div>
+<div class="panel">
+<h2>🤖 AI দিয়ে আরও ভালো Draft বানাও</h2>
+<p class="notice">নিচের Prompt কপি করে ChatGPT-তে ব্যবহার করতে পারো। ক্লায়েন্টের নাম, ইমেইল, ফোন, অর্ডার আইডি বা ব্যক্তিগত তথ্য বাদ দেবে।</p>
+<textarea id="faPrompt" class="field" rows="4" readonly>Act as a professional Fiverr freelancing assistant. Improve the draft I provide. Keep it honest, clear, client-friendly, specific, and compliant with Fiverr policies. Do not invent experience, certifications, guarantees, or portfolio results. Return a concise polished version.</textarea>
+<button id="faCopyPrompt" type="button">AI Prompt Copy</button>
+<p class="notice">⚠️ কোনো মিথ্যা অভিজ্ঞতা, ভুয়া portfolio, নিশ্চিত ফলাফলের প্রতিশ্রুতি বা Fiverr-এর বাইরে পেমেন্টের প্রস্তাব দেবে না। সব Draft পাঠানোর আগে নিজে যাচাই করবে।</p>
+</div>
+</section><section id="store" class="view panel hidden"><h2>🛍️ Mohsin Adnan Online Store</h2><p class="notice">UAE storefront · স্টোরটি AI Hub-এর ভেতরেই চালু হবে। পণ্য ও অর্ডারের বর্তমান ফিচারগুলো ডেমো/কনফিগারেশন-নির্ভর।</p><iframe title="Mohsin Adnan Online Store" src="store/index.html" loading="lazy" style="width:100%;height:1150px;border:1px solid #30435b;border-radius:14px;background:#fff"></iframe><p class="notice"><a href="store/index.html" target="_blank" rel="noopener" style="color:#64d7bd">স্টোর আলাদা ট্যাবে খুলুন ↗</a></p></section><section id="tools" class="view panel hidden"><h2>AI Tools</h2><div class="grid"><a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>ChatGPT</b><span>Open service ↗</span></a><a class="tile" href="https://gemini.google.com/" target="_blank" rel="noopener"><b>Gemini</b><span>Open service ↗</span></a><a class="tile" href="https://www.perplexity.ai/" target="_blank" rel="noopener"><b>Perplexity</b><span>Open service ↗</span></a><a class="tile" href="https://www.capcut.com/" target="_blank" rel="noopener"><b>CapCut</b><span>Video editing ↗</span></a><a class="tile" href="https://www.canva.com/" target="_blank" rel="noopener"><b>Canva</b><span>Design ↗</span></a><a class="tile" href="https://www.figma.com/" target="_blank" rel="noopener"><b>🎨 Figma AI</b><span>UI/UX design, prototypes & Figma Make ↗</span></a><a class="tile" href="https://phototext.com/" target="_blank" rel="noopener"><b>🖼️ PhotoText</b><span>Edit text in photos ↗</span></a><a class="tile" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.hihonor.hnofficelauncher;end" rel="noopener"><b>📄 HONOR Docs</b><span>ডকুমেন্ট তৈরি, সম্পাদনা ও PDF ↗</span></a><a class="tile" href="https://www.scribd.com/" target="_blank" rel="noopener"><b>📚 Scribd · Free Basic</b><span>বিনামূল্যে browse ও read · Download-এ subscription লাগতে পারে ↗</span></a><a class="tile" href="https://mail.yahoo.com/" target="_blank" rel="noopener"><b>📧 Yahoo Mail</b><span>mohsin.adnan88@yahoo.com · Open mail ↗</span></a></div>
+<div class="panel" id="hubAiAgent" style="margin-top:16px">
+<h2>🤖 Mohsin AI Hub · Main AI Agent</h2>
+<p class="notice">Hub-এর ভেতরেই AI-কে প্রশ্ন, কোড, লেখা, ডিজাইন, মেইনটেন্যান্স, ব্যবসা বা শেখার কাজ দিতে পারবে। এটি Fiverr Agent থেকে আলাদা Hub Assistant।</p>
+<p class="notice" id="hubAiAuthStatus" aria-live="polite">AI সংযুক্ত নয়, Sign in করুন</p>
+<label class="notice" for="hubAiMode">কাজের ধরন</label>
+<select id="hubAiMode" class="field">
+<option value="general">🤖 General Assistant</option><option value="coding">💻 Coding & App Development</option><option value="writing">📝 Writing & Translation</option><option value="maintenance">🛠️ Electrical / Plumbing / AC / Maintenance</option><option value="business">📊 Business & Work Planning</option><option value="tutor">📚 Learning Tutor</option><option value="design">🎨 Design & UI/UX</option>
+</select>
+<label class="notice" for="hubAiPrompt">তোমার নির্দেশনা</label>
+<textarea id="hubAiPrompt" class="field" rows="5" maxlength="4000" placeholder="কী কাজ করতে হবে বিস্তারিত লিখো…"></textarea><span id="hubAiPromptCount" class="counter">0 / 4000</span>
+<div class="agent-actions"><button id="hubAiRun" type="button">AI Agent-কে কাজ দাও</button><button id="hubAiClear" type="button" style="background:#26364d;color:#eef5ff">Clear</button></div>
+<label class="notice" for="hubAiAnswer">AI Agent-এর উত্তর</label>
+<textarea id="hubAiAnswer" class="field" rows="10" readonly placeholder="AI-এর উত্তর এখানে আসবে"></textarea>
+<div class="agent-actions"><button id="hubAiCopy" type="button" style="background:#26364d;color:#eef5ff">উত্তর Copy</button></div>
+<p class="notice" id="hubAiStatus" aria-live="polite"></p>
+</div></section>
 <section id="social" class="view panel hidden"><h2>💬 Social Connect</h2><p class="notice">জনপ্রিয় যোগাযোগ ও সামাজিক মাধ্যম এক জায়গা থেকে খুলুন।</p><div class="grid"><a class="tile" href="https://www.messenger.com/" target="_blank" rel="noopener"><b>💬 Messenger</b><span>মেসেজ ও কল ↗</span></a><a class="tile" href="https://web.telegram.org/" target="_blank" rel="noopener"><b>✈️ Telegram</b><span>চ্যাট ও গ্রুপ ↗</span></a><a class="tile" href="https://www.facebook.com/" target="_blank" rel="noopener"><b>🔵 Facebook</b><span>সোশ্যাল নেটওয়ার্ক ↗</span></a><a class="tile" href="https://web.whatsapp.com/" target="_blank" rel="noopener"><b>🟢 WhatsApp</b><span>মেসেজ ও কল ↗</span></a></div></section>
 <section id="vault" class="view panel hidden"><h2>🔒 Private Vault · ছবি ও PDF</h2><p class="notice">ছবি ও PDF এই ডিভাইসের ব্রাউজারে AES-GCM দিয়ে এনক্রিপ্ট করে রাখা হবে। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে যাবে না। ব্রাউজারের ডেটা মুছে ফেললে ফাইল হারাতে পারে—নিয়মিত ব্যাকআপ রাখুন।</p><label for="vaultCategory" class="notice">কোন বিভাগে রাখবে?</label><select id="vaultCategory" class="field"><option value="photo">📸 Photo Vault</option><option value="secret">🔒 Secret Files</option></select><label for="vaultAlbum" class="notice">অ্যালবামের নাম</label><input id="vaultAlbum" class="field" type="text" maxlength="60" placeholder="যেমন: Family, Personal, Documents"><input id="photos" class="field" type="file" accept="image/*,application/pdf,.pdf" multiple><button id="savePhotos">এনক্রিপ্ট করে সংরক্ষণ</button><p id="uploadStatus" class="notice" aria-live="polite">এখনো কোনো ফাইল নির্বাচন করা হয়নি।</p><div class="row" style="margin-top:12px"><button id="backupVault" type="button">🔐 এনক্রিপ্টেড ব্যাকআপ</button><label class="tile" style="text-align:center;cursor:pointer">ব্যাকআপ পুনরুদ্ধার<input id="restoreVault" type="file" accept="application/json,.json" hidden></label></div><p class="notice">ব্যাকআপ ফাইলটি নিরাপদ জায়গায় রাখুন। এটি এনক্রিপ্টেড ফাইলের কপি; একই PIN ছাড়া পুনরুদ্ধার করা যাবে না।</p><div class="panel" style="margin-top:14px"><h2>☁️ Google Drive Cloud Backup</h2><p id="cloudStatus" class="notice">Google Account সংযুক্ত নয়। সংযোগ করলে এনক্রিপ্টেড Vault ব্যাকআপ Google Drive-এর private app folder-এ রাখা হবে।</p><label for="googleClientInput" class="notice">Google OAuth Client ID</label><input id="googleClientInput" class="field" type="text" autocomplete="off" placeholder="123456789-xxxxx.apps.googleusercontent.com"><button id="saveGoogleClient" type="button" style="background:#26364d;color:#eef5ff">Client ID সংরক্ষণ করুন</button><button id="googleConnect" type="button">Google Account সংযুক্ত করুন</button><button id="cloudBackupNow" type="button" style="margin-top:8px">☁️ এখনই Google Drive Backup</button><button id="googleSetup" type="button" style="background:#26364d;color:#eef5ff;margin-top:8px">Google Cloud OAuth সেটআপ খুলুন ↗</button><button id="googleDisconnect" type="button" class="danger hidden">সংযোগ বিচ্ছিন্ন</button><p class="notice">Google অনুমতি দিলে এই অ্যাপ শুধু নিজের তৈরি private app-data backup ফাইলটি পড়তে ও আপডেট করতে পারবে। PIN ছাড়া ব্যাকআপের ফাইল খোলা যাবে না।</p></div><div id="photoList"></div><div id="pdfViewer" class="hidden" style="position:fixed;inset:0;background:#07101eee;z-index:20;padding:16px;display:flex;flex-direction:column;gap:10px"><div class="row"><b id="pdfTitle">PDF Preview</b><button id="closePdf" type="button">বন্ধ করুন</button></div><iframe id="pdfFrame" title="PDF preview" style="width:100%;height:90%;background:white;border:0;border-radius:12px"></iframe></div></section>
 <section id="pdfreader" class="view panel hidden"><h2>📄 Free PDF Reader</h2><p class="notice">ফোন বা ডিভাইস থেকে PDF নির্বাচন করে বিনামূল্যে পড়ুন। ফাইলটি শুধু এই সেশনে খোলা হবে; Vault-এ সংরক্ষণ হবে না। PDF দেখা ও জুম করার সুবিধা আপনার ব্রাউজারের PDF viewer-এর ওপর নির্ভর করে।</p><input id="readerPdfFile" class="field" type="file" accept="application/pdf,.pdf"><div class="row"><button id="readerOpenPdf" type="button">PDF খুলুন</button><button id="readerNewTab" type="button" style="background:#26364d">নতুন ট্যাবে খুলুন</button><button id="readerClosePdf" type="button" class="danger">বন্ধ করুন</button></div><p id="readerPdfStatus" class="notice" aria-live="polite">এখনো PDF নির্বাচন করা হয়নি।</p><iframe id="readerPdfFrame" title="Free PDF Reader" style="width:100%;height:70vh;min-height:420px;background:white;border:0;border-radius:12px" hidden></iframe></section>
@@ -156,7 +247,59 @@ $('closePdf').onclick=()=>{const url=$('pdfViewer').dataset.url;if(url)URL.revok
 $('backupVault').onclick=async()=>{if(!key)return;try{const rows=await readVaultRows();const payload=makeBackupPayload(rows);const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Mohsin-AI-Vault-Encrypted-Backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}catch(e){alert('ব্যাকআপ তৈরি করা যায়নি: '+e.message)}};
 $('restoreVault').onchange=async ev=>{if(!key)return;const file=ev.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(payload.format!=='mohsin-ai-vault-backup'||![1,2].includes(payload.version)||!Array.isArray(payload.items))throw Error('format');await verifyBackupKey(payload);const prepared=[];for(const p of payload.items){const data=un64(p.data);await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},key,data);prepared.push({name:p.name,type:p.type,category:p.category||(p.type&&p.type.startsWith('image/')?'photo':'secret'),album:p.album||'Unsorted',iv:p.iv,data:data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)})}const existing=await readVaultRows();const known=new Set(existing.map(x=>x.iv));const fresh=prepared.filter(x=>!known.has(x.iv));const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');const store=tx.objectStore(STORE);fresh.forEach(p=>store.add(p));tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});await listPhotos();alert(fresh.length+'টি নতুন ফাইল পুনরুদ্ধার হয়েছে।')}catch(e){alert('ব্যাকআপটি সঠিক নয় অথবা এই PIN দিয়ে খোলা যাচ্ছে না।')}finally{ev.target.value=''}};
 
-// Mohsin AI Hub local Income + Business Management
+
+// Fiverr Assistant: local draft helpers only; no Fiverr account automation.
+(()=>{
+ const $=id=>document.getElementById(id);
+ const copy=async id=>{const el=$(id);if(!el||!el.value)return;try{await navigator.clipboard.writeText(el.value);$('faNotesStatus').textContent='কপি হয়েছে।'}catch(e){el.select();document.execCommand('copy');$('faNotesStatus').textContent='কপি করার চেষ্টা সম্পন্ন।'}};
+ $('faMakeReply').onclick=()=>{
+  const msg=$('faClientMsg').value.trim(),tone=$('faTone').value;
+  if(!msg){alert('ক্লায়েন্টের মেসেজ লিখো।');return}
+  const open=tone==='friendly'?'Hi! Thanks for reaching out.': 'Hello, thank you for your message.';
+  let body=tone==='clarify'?'To understand your requirements clearly, could you please share the project details, preferred style, deadline, and any reference files?':tone==='delivery'?'I’m working on your project and will share the next update within the agreed timeline. Please let me know if there are any final details I should consider.':tone==='friendly'?'I’d be happy to help. I’ll review your requirements and confirm the best way to proceed.':'I’d be glad to assist with this project. I’ll review the requirements and confirm the scope, timeline, and deliverables before starting.';
+  $('faReply').value=open+'\n\n'+body+'\n\nBest regards,\nMohsin Adnan';
+ };
+ $('faMakeGig').onclick=()=>{
+  const title=$('faTitle').value.trim(),aud=$('faAudience').value.trim(),inc=$('faIncludes').value.trim(),service=$('faService').value;
+  if(!title||!inc){alert('Gig-এর কাজ ও ডেলিভারি লিখো।');return}
+  $('faGigDraft').value='Are you looking for reliable '+service.toLowerCase()+'?\n\nI can help '+(aud?' '+aud:'your business')+' with: '+title+'.\n\nWhat you will receive:\n'+inc.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>'• '+x).join('\n')+'\n\nPlease contact me before ordering so we can confirm the project scope, requirements, and delivery timeline. I will communicate clearly and work carefully according to the agreed brief.\n\nNote: Please review the final requirements and provide any reference materials before the order starts.';
+ };
+ $('faCopyReply').onclick=()=>copy('faReply');$('faCopyGig').onclick=()=>copy('faGigDraft');$('faCopyPrompt').onclick=()=>copy('faPrompt');
+ $('faBuildGrowth').onclick=()=>{
+  const keywords=[...new Set($('faKeywords').value.split(',').map(x=>x.trim()).filter(Boolean))].slice(0,5);
+  const packs=[
+   ['Basic',$('faBasicPrice').value.trim(),$('faBasicScope').value.trim(),$('faBasicDays').value.trim()],
+   ['Standard',$('faStandardPrice').value.trim(),$('faStandardScope').value.trim(),$('faStandardDays').value.trim()],
+   ['Premium',$('faPremiumPrice').value.trim(),$('faPremiumScope').value.trim(),$('faPremiumDays').value.trim()]
+  ];
+  if(!keywords.length||packs.some(p=>!p[1]||!p[2]||!p[3])){$('faDraftStatus').textContent='Keyword এবং তিনটি package-এর price, scope ও delivery time পূরণ করো।';return}
+  const title=$('faTitle').value.trim()||$('faService').value;
+  const packageText=packs.map(p=>p[0]+' Package\\nPrice: '+p[1]+'\\nIncludes: '+p[2]+'\\nDelivery: '+p[3]).join('\\n\\n');
+  const faq=['Q: What do you need to get started?\\nA: Please share your brief, required content, preferred style and reference files.','Q: Can you customize a package?\\nA: Message me before ordering so we can confirm the scope.','Q: Are revisions included?\\nA: Revision terms will be confirmed in the selected package.','Q: When will you deliver?\\nA: Delivery follows the timeline stated in the selected package.'].join('\\n\\n');
+  $('faGrowthOutput').value='GIG TITLE IDEA\\n'+title+' | '+keywords.slice(0,2).join(' ')+'\\n\\nSEO KEYWORD IDEAS (review before use)\\n'+keywords.map((k,i)=>(i+1)+'. '+k).join('\\n')+'\\n\\nPACKAGES\\n'+packageText+'\\n\\nFAQ DRAFT\\n'+faq+'\\n\\nBefore publishing, confirm tags accurately describe your service and verify scope, revision limits and delivery expectations.';
+  $('faDraftStatus').textContent='Growth Kit তৈরি হয়েছে। ব্যবহারের আগে যাচাই করো।';
+ };
+ $('faCopyGrowth').onclick=()=>copy('faGrowthOutput');
+ const draftKey='mah_fiverr_draft_v1';
+ $('faSaveDraft').onclick=()=>{
+  const ids=['faBasicPrice','faBasicScope','faBasicDays','faStandardPrice','faStandardScope','faStandardDays','faPremiumPrice','faPremiumScope','faPremiumDays'];
+  const data={gig:$('faGigDraft').value,reply:$('faReply').value,growth:$('faGrowthOutput').value,keywords:$('faKeywords').value,packages:ids.map(id=>$(id).value),savedAt:new Date().toISOString()};
+  try{localStorage.setItem(draftKey,JSON.stringify(data));$('faDraftStatus').textContent='Gig, Reply ও Growth Kit Draft সংরক্ষিত হয়েছে।'}catch(e){$('faDraftStatus').textContent='Storage পূর্ণ বা unavailable; Draft সংরক্ষণ হয়নি।'}
+ };
+ $('faLoadDraft').onclick=()=>{
+  try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(!d){$('faDraftStatus').textContent='কোনো Draft পাওয়া যায়নি।';return}
+   $('faGigDraft').value=d.gig||'';$('faReply').value=d.reply||'';$('faGrowthOutput').value=d.growth||'';$('faKeywords').value=d.keywords||'';
+   ['faBasicPrice','faBasicScope','faBasicDays','faStandardPrice','faStandardScope','faStandardDays','faPremiumPrice','faPremiumScope','faPremiumDays'].forEach((id,i)=>$(id).value=(d.packages||[])[i]||'');
+   $('faDraftStatus').textContent='সংরক্ষিত Draft লোড হয়েছে।';
+  }catch(e){$('faDraftStatus').textContent='Draft পড়া যায়নি।'}
+ };
+ const checks=['faProfile1','faProfile2','faProfile3','faProfile4'];
+ const updateCount=()=>{$('faProfileCount').textContent=checks.filter(id=>$(id).checked).length+'/4 সম্পন্ন'};
+ checks.forEach(id=>$(id).onchange=updateCount);updateCount();
+ $('faSaveNotes').onclick=()=>{const data={portfolio:$('faPortfolio').value,order:$('faOrder').value,profile:checks.map(id=>$(id).checked),savedAt:new Date().toISOString()};localStorage.setItem('mah_fiverr_assistant_v1',JSON.stringify(data));$('faNotesStatus').textContent='নোট এই ডিভাইসে সংরক্ষণ হয়েছে।'};
+ $('faLoadNotes').onclick=()=>{try{const d=JSON.parse(localStorage.getItem('mah_fiverr_assistant_v1')||'null');if(!d){$('faNotesStatus').textContent='এখনো কোনো Saved Notes নেই।';return}$('faPortfolio').value=d.portfolio||'';$('faOrder').value=d.order||'';(d.profile||[]).forEach((v,i)=>{if(checks[i])$(checks[i]).checked=!!v});updateCount();$('faNotesStatus').textContent='Saved Notes লোড হয়েছে।'}catch(e){$('faNotesStatus').textContent='Saved Notes পড়া যায়নি।'}};
+})();
+\n// Mohsin AI Hub local Income + Business Management
 (()=>{
  const $=id=>document.getElementById(id), money=n=>'AED '+Number(n||0).toFixed(2);
  const load=(k)=>{try{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}};
@@ -213,4 +356,214 @@ $('restoreVault').onchange=async ev=>{if(!key)return;const file=ev.target.files[
  renderIncome();renderMgmt();
 })();
 init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)initGoogleDrive()});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+/* Shared Supabase Auth + the single ai-agent Edge Function. */
+(()=>{
+ const SUPABASE_URL="https://evmjayqunkocdpssntuy.supabase.co";
+ const SUPABASE_PUBLIC_KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d";
+ const $=id=>document.getElementById(id);
+ if(!window.supabase?.createClient){
+  ["faiAuthStatus","hubAiAuthStatus"].forEach(id=>{const n=$(id);if(n)n.textContent="Supabase লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করুন।"});
+  return;
+ }
+ const client=window.mohsinSupabaseClient||(window.mohsinSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
+ const statusText=(id,msg)=>{const n=$(id);if(n)n.textContent=msg};
+ const setBusy=(btn,busy,label)=>{btn.disabled=busy;btn.textContent=busy?"AI ভাবছে…":label};
+ function friendlyError(err,data){
+  const status=err?.context?.status||err?.status||err?.data?.status||0;
+  if(status===401)return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
+  if(status===429)return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(status===403)return "এই ওয়েবসাইটের Origin অনুমোদিত নয়। Supabase Edge Function-এর CORS সেটিং পরীক্ষা করতে হবে।";
+  if(status===404)return "ai-agent Function পাওয়া যায়নি। Supabase-এ Function নাম ও Deployment পরীক্ষা করুন।";
+  if(status===502||status===503)return "AI সার্ভিস এখন প্রস্তুত নয়। Supabase Secret (ANTHROPIC_API_KEY অথবা GEMINI_API_KEY) ও Deployment পরীক্ষা করতে হবে.";
+  if(status===504)return "AI উত্তর দিতে সময় নিচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+  const raw=(data?.error||err?.message||"").toString().toLowerCase();
+  if(raw.includes("401")||raw.includes("jwt")||raw.includes("sign in")||raw.includes("unauthorized"))return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
+  if(raw.includes("429")||raw.includes("rate")||raw.includes("wait"))return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(raw.includes("fetch")||raw.includes("network")||raw.includes("failed to send"))return "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।";
+  if(raw.includes("not configured")||raw.includes("unavailable")||raw.includes("provider")||raw.includes("503"))return "AI সার্ভিস এখন প্রস্তুত নয়। Backend Secret ও Deployment পরীক্ষা করতে হবে।";
+  return "AI উত্তর তৈরি করতে পারেনি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+ }
+ async function invokeAgent(agent,prompt){
+  const {data,error}=await client.functions.invoke("ai-agent",{body:{agent,prompt}});
+  if(error||data?.error)throw {message:error?.message||data?.error||"AI unavailable",data,status:error?.context?.status||error?.status||0,context:error?.context};
+  if(typeof data?.answer!=="string"||!data.answer.trim())throw {message:"AI returned no answer"};
+  return data.answer;
+ }
+ function bindCounter(inputId,counterId){
+  const input=$(inputId),counter=$(counterId);if(!input||!counter)return;
+  const update=()=>{counter.textContent=input.value.length+" / 4000";};
+  input.addEventListener("input",update);update();
+ }
+ bindCounter("faiPromptInput","faiPromptCount");
+ bindCounter("hubAiPrompt","hubAiPromptCount");
+ function updateAuth(session){
+  const signed=!!session?.user;
+  const msg=signed?"● AI সক্রিয় · Signed in":"AI সংযুক্ত নয়, Sign in করুন";
+  statusText("faiAuthStatus",msg);statusText("hubAiAuthStatus",msg);
+  $("faiWorkspace")?.classList.toggle("hidden",!signed);
+  $("faiSignOut")?.classList.toggle("hidden",!signed);
+ }
+ async function refreshAuth(){
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error)throw error;
+   updateAuth(data?.session||null);
+  }catch(e){updateAuth(null);statusText("faiAuthStatus","Sign in status পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।")}
+ }
+ async function requireSession(statusId){
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error)throw error;
+   if(!data?.session){statusText(statusId,"আগে Sign in করুন।");statusText("faiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return null}
+   return data.session;
+  }catch(e){statusText(statusId,"Sign in status যাচাই করা যায়নি। পেজ Refresh করে আবার চেষ্টা করুন।");return null}
+ }
+ client.auth.onAuthStateChange((_event,session)=>updateAuth(session));
+ refreshAuth();
+
+ $("faiSignUp").onclick=async()=>{
+  const email=$("faiEmail").value.trim(),password=$("faiPassword").value;
+  if(!email||password.length<8){statusText("faiAuthStatus","সঠিক Email ও অন্তত ৮ অক্ষরের Password দিন।");return}
+  statusText("faiAuthStatus","Account তৈরি হচ্ছে…");
+  const {data,error}=await client.auth.signUp({email,password});
+  statusText("faiAuthStatus",error?"Account তৈরি হয়নি। Email ও Password পরীক্ষা করুন।":(data.session?"Account তৈরি হয়েছে।":"Confirmation email পাঠানো হয়েছে। Email verify করে Sign in করুন।"));
+ };
+ $("faiGoogleSignIn").onclick=async()=>{
+  const btn=$("faiGoogleSignIn");
+  if(btn.disabled)return;
+  btn.disabled=true;
+  statusText("faiAuthStatus","Google Sign-in প্রস্তুত হচ্ছে…");
+  try{
+   const redirectTo=new URL(window.location.pathname,window.location.origin).href;
+   const {data,error}=await client.auth.signInWithOAuth({
+    provider:"google",
+    options:{redirectTo,queryParams:{prompt:"select_account"},skipBrowserRedirect:true}
+   });
+   if(error)throw error;
+   if(!data?.url)throw new Error("Supabase Google OAuth URL দেয়নি।");
+   statusText("faiAuthStatus","Google Account পেজে নেওয়া হচ্ছে…");
+   window.location.assign(data.url);
+  }catch(error){
+   const detail=(error?.message||error?.msg||"অজানা OAuth error").toString().slice(0,220);
+   statusText("faiAuthStatus","Google Sign-in ব্যর্থ: "+detail+" · Supabase Auth → Google Provider এবং Redirect URL পরীক্ষা করুন।");
+   btn.disabled=false;
+  }
+ };
+ $("faiSignIn").onclick=async()=>{
+  const email=$("faiEmail").value.trim(),password=$("faiPassword").value;
+  if(!email||!password){statusText("faiAuthStatus","Email ও Password দিন।");return}
+  statusText("faiAuthStatus","Sign in হচ্ছে…");
+  const {error}=await client.auth.signInWithPassword({email,password});
+  if(error)statusText("faiAuthStatus","Sign in হয়নি। Email, Password ও Email verification পরীক্ষা করুন।");
+ };
+ $("faiSignOut").onclick=async()=>{const {error}=await client.auth.signOut();if(error)statusText("faiAuthStatus","Sign out হয়নি। আবার চেষ্টা করুন।");else updateAuth(null)};
+
+ $("faiRun").onclick=async()=>{
+  const prompt=$("faiPromptInput").value.trim(),agent=$("faiMode").value,btn=$("faiRun");
+  if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
+  if(prompt.length>4000){statusText("faiRunStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
+  const session=await requireSession("faiRunStatus");
+  if(!session)return;
+  if(!session){statusText("faiRunStatus","আগে Sign in করুন।");statusText("faiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return}
+  setBusy(btn,true,"AI দিয়ে উত্তর তৈরি");
+  statusText("faiRunStatus","AI আপনার নির্দেশনা বিশ্লেষণ করছে…");
+  try{$("faiAnswer").value=await invokeAgent(agent,prompt);statusText("faiRunStatus","উত্তর তৈরি হয়েছে। পাঠানোর আগে নিজে যাচাই করুন।")}
+  catch(e){statusText("faiRunStatus",friendlyError(e,e.data)+" Client Reply ও Gig Draft-এর offline template ব্যবহার করতে পারবেন।")}
+  finally{setBusy(btn,false,"AI দিয়ে উত্তর তৈরি")}
+ };
+ $("faiCollabRun").onclick=async()=>{
+  const prompt=$("faiPromptInput").value.trim(),btn=$("faiCollabRun");
+  if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
+  if(prompt.length>4000){statusText("faiRunStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
+  const session=await requireSession("faiRunStatus");
+  if(!session)return;
+  if(!session){statusText("faiRunStatus","আগে Sign in করুন।");return}
+  setBusy(btn,true,"🎨 Design + Coding সহযোগী কাজ");
+  statusText("faiRunStatus","Design Assistant প্রথমে পরিকল্পনা তৈরি করছে…");
+  try{
+   const design=await invokeAgent("fiverrdesign",prompt);
+   statusText("faiRunStatus","Design handoff তৈরি হয়েছে। Coding Assistant এখন implementation পরিকল্পনা করছে…");
+   const handoff=("মূল অনুরোধ:\n"+prompt+"\n\nDesign Assistant-এর handoff:\n"+design.slice(0,1400)+"\n\nএই design brief অনুসারে Coding Assistant হিসেবে বাস্তবায়ন পরিকল্পনা, প্রয়োজনীয় কোড ও test steps দাও।").slice(0,4000);
+   const coding=await invokeAgent("fiverrcoding",handoff);
+   $("faiAnswer").value="DESIGN ASSISTANT — DESIGN BRIEF\n\n"+design+"\n\nCODING ASSISTANT — IMPLEMENTATION\n\n"+coding;
+   statusText("faiRunStatus","দুই Agent সহযোগীভাবে কাজ শেষ করেছে। ফলাফল যাচাই করে ব্যবহার করুন।");
+  }catch(e){statusText("faiRunStatus",friendlyError(e,e.data))}
+  finally{setBusy(btn,false,"🎨 Design + Coding সহযোগী কাজ")}
+ };
+ $("faiCopyAnswer").onclick=async()=>{
+  const value=$("faiAnswer").value;
+  if(!value){statusText("faiRunStatus","Copy করার মতো AI উত্তর নেই।");return}
+  try{await navigator.clipboard.writeText(value);statusText("faiRunStatus","AI উত্তর Copy হয়েছে।")}
+  catch(e){$("faiAnswer").select();statusText("faiRunStatus","উত্তর নির্বাচন করা হয়েছে; Copy করুন।")}
+ };
+ $("faiTestConnection").onclick=async()=>{
+  const session=await requireSession("faiRunStatus");if(!session)return;
+  const btn=$("faiTestConnection");setBusy(btn,true,"AI সংযোগ পরীক্ষা হচ্ছে…");
+  statusText("faiRunStatus","Supabase Edge Function ও AI provider পরীক্ষা করা হচ্ছে…");
+  try{
+   const answer=await invokeAgent("gig","শুধু এই বাক্যটি লিখুন: Fiverr AI connection OK");
+   $("faiAnswer").value=answer;
+   statusText("faiRunStatus","সংযোগ সফল: Fiverr AI Assistant উত্তর দিয়েছে। এখন Agent নির্বাচন করে কাজ দিন।");
+  }catch(e){statusText("faiRunStatus",friendlyError(e,e.data)+" · Function status: "+(e.status||"অজানা"))}
+  finally{setBusy(btn,false,"🔌 AI সংযোগ পরীক্ষা")}
+ };
+ $("faiClear").onclick=()=>{$("faiPromptInput").value="";$("faiAnswer").value="";$("faiPromptCount").textContent="0 / 4000";statusText("faiRunStatus","ফর্ম পরিষ্কার করা হয়েছে।")};
+
+ $("hubAiRun").onclick=async()=>{
+  const prompt=$("hubAiPrompt").value.trim(),agent=$("hubAiMode").value,btn=$("hubAiRun");
+  if(!prompt){statusText("hubAiStatus","আগে নির্দেশনা লিখুন।");return}
+  if(prompt.length>4000){statusText("hubAiStatus","নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।");return}
+  const session=await requireSession("hubAiStatus");
+  if(!session)return;
+  if(!session){statusText("hubAiStatus","Main AI Agent ব্যবহার করতে আগে Fiverr Assistant অংশে Sign in করুন।");statusText("hubAiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return}
+  setBusy(btn,true,"AI Agent-কে কাজ দাও");
+  statusText("hubAiStatus","AI আপনার নির্দেশনা বিশ্লেষণ করছে…");
+  try{$("hubAiAnswer").value=await invokeAgent(agent,prompt);statusText("hubAiStatus","উত্তর তৈরি হয়েছে। তথ্য যাচাই করে ব্যবহার করুন।")}
+  catch(e){statusText("hubAiStatus",friendlyError(e,e.data))}
+  finally{setBusy(btn,false,"AI Agent-কে কাজ দাও")}
+ };
+ $("hubAiClear").onclick=()=>{$("hubAiPrompt").value="";$("hubAiAnswer").value="";$("hubAiPromptCount").textContent="0 / 4000";statusText("hubAiStatus","ফর্ম পরিষ্কার করা হয়েছে।")};
+ $("hubAiCopy").onclick=async()=>{
+  const value=$("hubAiAnswer").value;if(!value){statusText("hubAiStatus","Copy করার মতো উত্তর নেই।");return}
+  try{await navigator.clipboard.writeText(value);statusText("hubAiStatus","উত্তর Copy হয়েছে।")}
+  catch(e){$("hubAiAnswer").select();statusText("hubAiStatus","উত্তর নির্বাচন করা হয়েছে; Copy করুন।")}
+ };
+})();</script>
+<script>
+/* Independent navigation fallback: keeps tabs usable even if an optional module fails. */
+(function(){
+  function showTab(id){
+    var target=document.getElementById(id);
+    if(!target || !target.classList.contains('view')) return false;
+    document.querySelectorAll('#app .view').forEach(function(section){
+      section.classList.toggle('hidden',section.id!==id);
+    });
+    document.querySelectorAll('#app [data-tab]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-tab')===id);
+    });
+    if(id==='vault' && typeof listPhotos==='function') { try{listPhotos()}catch(e){} }
+    if(id==='photoalbum' && typeof renderPhotoAlbum==='function') { try{renderPhotoAlbum()}catch(e){} }
+    window.scrollTo({top:0,behavior:'smooth'});
+    return true;
+  }
+  document.addEventListener('click',function(event){
+    var control=event.target.closest('#app [data-tab]');
+    if(!control) return;
+    var id=control.getAttribute('data-tab');
+    if(!id) return;
+    if((id==='vault'||id==='photoalbum') && typeof key!=='undefined' && !key && typeof requestVaultUnlock==='function'){
+      event.preventDefault();requestVaultUnlock(id);return;
+    }
+    if(showTab(id)){event.preventDefault();event.stopPropagation();}
+  },true);
+  window.addEventListener('DOMContentLoaded',function(){
+    var first=document.querySelector('#app .view#home');
+    if(first) showTab('home');
+  });
+})();
+</script>
+<script>
+/* Main AI Agent uses the shared Supabase client and ai-agent function above. */
+</script>
+</body></html>
