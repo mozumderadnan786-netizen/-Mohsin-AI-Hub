@@ -30,7 +30,7 @@ Google Sign-in ব্যবহার করলে Authentication → Providers �
 এই আপডেটের ফাইলগুলো Repository-র root-এ রাখুন:
 - `index.html`
 - `logo-96.jpg`
-- `favicon.svg`
+- `logo-96.jpg`
 - `manifest.webmanifest`
 - `sw.js`
 
