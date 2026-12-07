@@ -430,9 +430,25 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   statusText("faiAuthStatus",error?"Account তৈরি হয়নি। Email ও Password পরীক্ষা করুন।":(data.session?"Account তৈরি হয়েছে।":"Confirmation email পাঠানো হয়েছে। Email verify করে Sign in করুন।"));
  };
  $("faiGoogleSignIn").onclick=async()=>{
-  statusText("faiAuthStatus","Google Sign-in খুলছে…");
-  const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname,queryParams:{prompt:"select_account"}}});
-  if(error)statusText("faiAuthStatus","Google Sign-in শুরু হয়নি। Supabase Google Provider ও Redirect URL পরীক্ষা করুন।");
+  const btn=$("faiGoogleSignIn");
+  if(btn.disabled)return;
+  btn.disabled=true;
+  statusText("faiAuthStatus","Google Sign-in প্রস্তুত হচ্ছে…");
+  try{
+   const redirectTo=new URL(window.location.pathname,window.location.origin).href;
+   const {data,error}=await client.auth.signInWithOAuth({
+    provider:"google",
+    options:{redirectTo,queryParams:{prompt:"select_account"},skipBrowserRedirect:true}
+   });
+   if(error)throw error;
+   if(!data?.url)throw new Error("Supabase Google OAuth URL দেয়নি।");
+   statusText("faiAuthStatus","Google Account পেজে নেওয়া হচ্ছে…");
+   window.location.assign(data.url);
+  }catch(error){
+   const detail=(error?.message||error?.msg||"অজানা OAuth error").toString().slice(0,220);
+   statusText("faiAuthStatus","Google Sign-in ব্যর্থ: "+detail+" · Supabase Auth → Google Provider এবং Redirect URL পরীক্ষা করুন।");
+   btn.disabled=false;
+  }
  };
  $("faiSignIn").onclick=async()=>{
   const email=$("faiEmail").value.trim(),password=$("faiPassword").value;
