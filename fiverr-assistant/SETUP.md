@@ -1,0 +1,3 @@
+Supabase project: https://supabase.com/dashboard/project/huwarpumwimmehsbswak
+
+Set Edge Function secrets AI_API_KEY and AI_MODEL in Supabase Dashboard > Edge Functions > Secrets. Keep Verify JWT enabled. Enable Google provider under Authentication > Providers and add https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/fiverr-assistant/ to Site URL / Redirect URLs if this is the final hosted URL. GitHub Pages must serve the repository root from main branch. The module is available at /fiverr-assistant/ once Pages is enabled.
