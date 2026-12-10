@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#102c58"/><stop offset=".65" stop-color="#06142e"/><stop offset="1" stop-color="#020817"/></radialGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset=".35" stop-color="#ffbf32"/><stop offset=".7" stop-color="#f47b08"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#8efaff"/><stop offset=".5" stop-color="#00aaff"/><stop offset="1" stop-color="#1247ff"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8fa9d0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="1600" fill="url(#bg)"/>
+<path d="M0 170L260 0M900 1400L650 1600" stroke="url(#blue)" stroke-width="7" opacity=".7" filter="url(#glow)"/>
+<circle cx="450" cy="680" r="390" fill="#061329" stroke="url(#gold)" stroke-width="15" filter="url(#glow)"/>
+<circle cx="450" cy="680" r="365" fill="none" stroke="#078cff" stroke-width="4" opacity=".8"/>
+<image href="https://raw.githubusercontent.com/mozumderadnan786-netizen/-Mohsin-AI-Hub/main/logo-96.jpg" x="160" y="330" width="260" height="260" preserveAspectRatio="xMidYMid slice"/>
+<circle cx="290" cy="460" r="142" fill="none" stroke="url(#gold)" stroke-width="9"/>
+<g transform="translate(535 420)" filter="url(#glow)">
+ <circle r="120" fill="#061a39" stroke="url(#blue)" stroke-width="10"/>
+ <circle r="88" fill="none" stroke="#22cfff" stroke-width="4"/>
+ <text y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="bold" fill="#8ff7ff">AI</text>
+ <g stroke="#159fff" stroke-width="5" fill="none"><path d="M-100 -60L-170 -110M-110 0L-190 0M-95 65L-165 120M100 -60L170 -110M110 0L190 0M95 65L165 120"/></g>
+</g>
+<path d="M250 740Q450 590 650 740" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
+<text x="450" y="890" text-anchor="middle" font-family="Arial,sans-serif" font-size="104" font-weight="900" letter-spacing="7" fill="url(#silver)">MOHSIN</text>
+<text x="450" y="1010" text-anchor="middle" font-family="Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="4"><tspan fill="#20cfff">AI </tspan><tspan fill="url(#gold)">HUB</tspan></text>
+<path d="M170 1055H730" stroke="url(#blue)" stroke-width="3"/>
+<text x="450" y="1115" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" letter-spacing="4" fill="#fff">ONE HUB. UNLIMITED INTELLIGENCE.</text>
+<g transform="translate(450 1220)" fill="none" stroke="url(#gold)" stroke-width="5"><rect x="-225" y="-45" width="90" height="90" rx="18"/><rect x="-105" y="-45" width="90" height="90" rx="18"/><rect x="15" y="-45" width="90" height="90" rx="18"/><rect x="135" y="-45" width="90" height="90" rx="18"/></g>
+<text x="450" y="1435" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" fill="#eaf5ff" letter-spacing="5">WELCOME</text>
+<text x="450" y="1490" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#71cfff" letter-spacing="4">MOHSIN AI HUB</text>
+</svg>
