@@ -78,12 +78,9 @@
 <h2>🚀 Fiverr Assistant · Mohsin AI Hub</h2><p class="notice">শুরু করার নিয়ম: (১) Cloud AI-এর জন্য Sign in/Create account, (২) Agent বেছে কাজ লিখে “AI দিয়ে উত্তর তৈরি”, (৩) ফলাফল কপি করে নিজে যাচাই। Fiverr-এ কোনো কাজ স্বয়ংক্রিয়ভাবে প্রকাশ বা পাঠানো হয় না।</p>
 <p class="notice">Fiverr-এর কাজের জন্য খসড়া ও পরিকল্পনা তৈরি করো। এই মডিউল তোমার লেখা তথ্য থেকে Draft বানায়; এটি Fiverr-এ লগইন, মেসেজ পাঠানো, Gig প্রকাশ বা অর্ডার পরিবর্তন করে না। সংবেদনশীল তথ্য লিখবে না।</p>
 <div class="panel" id="fiverrCloudAI">
-<h2>🔐 Fiverr AI Login & Cloud Assistant</h2>
-<p class="notice">Cloud AI Agent চালাতে Supabase email account দিয়ে Sign in করো। নতুন হলে Create account চাপো এবং email confirmation সম্পন্ন করো। Sign in না করেও নিচের Client Reply ও Gig Draft Builder ব্যবহার করা যাবে।</p>
-<label class="notice" for="faiEmail">Email</label><input id="faiEmail" class="field" type="email" autocomplete="email" maxlength="254" placeholder="তোমার email">
-<label class="notice" for="faiPassword">Password</label><input id="faiPassword" class="field" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="কমপক্ষে ৮ অক্ষর">
-<div class="row"><button id="faiSignIn" type="button">Sign in</button><button id="faiSignUp" type="button" style="background:#26364d;color:#eef5ff">Create account</button><button id="faiSignOut" type="button" class="danger hidden">Sign out</button></div><p class="notice">Sign in সফল হলে ৯টি Agent পাওয়া যাবে: Gig, Client Reply, SEO, Pricing, Proposal, Portfolio, Design, Coding ও Quality Review।</p>
-<p class="notice" id="faiAuthStatus" aria-live="polite">AI সংযুক্ত নয়, Sign in করুন</p>
+<h2>🤖 Fiverr AI · স্বয়ংক্রিয় সংযোগ</h2>
+<p class="notice">কোনো Email, Password বা Google Sign-in লাগবে না। অ্যাপ নিরাপদভাবে একটি অস্থায়ী Guest session তৈরি করে AI চালু করবে। Guest session এই ব্রাউজারেই থাকে; browser data মুছে গেলে এটি হারাতে পারে।</p>
+<p class="notice" id="faiAuthStatus" aria-live="polite">AI Guest session সংযোগ হচ্ছে…</p>
 <div id="faiWorkspace" class="hidden">
 <label class="notice" for="faiMode">Agent</label><select id="faiMode" class="field"><option value="gig">🚀 Fiverr Gig Builder Agent</option><option value="clientreply">💬 Client Reply Agent</option><option value="seo">🔎 Gig SEO & Keywords Agent</option><option value="pricing">💰 Pricing & Package Agent</option><option value="proposal">📝 Proposal Agent</option><option value="portfolio">🖼️ Portfolio Coach Agent</option><option value="fiverrdesign">🎨 Design Agent</option><option value="fiverrcoding">💻 Coding Agent</option><option value="quality">✅ Quality Review Agent</option></select>
 <label class="notice" for="faiPromptInput">কাজের নির্দেশনা (ব্যক্তিগত/গোপন তথ্য নয়)</label><textarea id="faiPromptInput" class="field" rows="5" maxlength="4000" placeholder="উদাহরণ: আমার Canva social media design সার্ভিসের জন্য Fiverr gig title, description, ৫টি FAQ ও ৩টি package draft তৈরি করো। নিজের অভিজ্ঞতা বানিয়ে লিখবে না."></textarea><span id="faiPromptCount" class="counter">0 / 4000</span>
@@ -405,23 +402,37 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  bindCounter("hubAiPrompt","hubAiPromptCount");
  function updateAuth(session){
   const signed=!!session?.user;
-  const msg=signed?"● AI সক্রিয় · Signed in":"AI সংযুক্ত নয়, Sign in করুন";
+  const msg=signed?"● AI সক্রিয় · Guest session":"AI সংযোগ হচ্ছে…";
   statusText("faiAuthStatus",msg);statusText("hubAiAuthStatus",msg);
   $("faiWorkspace")?.classList.toggle("hidden",!signed);
-  $("faiSignOut")?.classList.toggle("hidden",!signed);
+  
  }
  async function refreshAuth(){
   try{
    const {data,error}=await client.auth.getSession();
    if(error)throw error;
-   updateAuth(data?.session||null);
-  }catch(e){updateAuth(null);statusText("faiAuthStatus","Sign in status পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।")}
+   if(data?.session){updateAuth(data.session);return}
+   statusText("faiAuthStatus","নিরাপদ Guest session তৈরি হচ্ছে…");
+   const guest=await client.auth.signInAnonymously();
+   if(guest.error)throw guest.error;
+   updateAuth(guest.data?.session||null);
+   if(!guest.data?.session)throw new Error("Guest session পাওয়া যায়নি");
+  }catch(e){
+   updateAuth(null);
+   statusText("faiAuthStatus","Guest access চালু হয়নি। Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-ins চালু করতে হবে।");
+   statusText("hubAiAuthStatus","Guest access চালু হয়নি। Supabase-এ Anonymous Sign-ins enable করুন।");
+  }
  }
  async function requireSession(statusId){
   try{
    const {data,error}=await client.auth.getSession();
    if(error)throw error;
-   if(!data?.session){statusText(statusId,"আগে Sign in করুন।");statusText("faiAuthStatus","AI সংযুক্ত নয়, Sign in করুন");return null}
+   if(!data?.session){
+    statusText(statusId,"Guest session তৈরি হচ্ছে…");
+    const guest=await client.auth.signInAnonymously();
+    if(guest.error||!guest.data?.session)throw guest.error||new Error("Guest session unavailable");
+    updateAuth(guest.data.session);return guest.data.session;
+   }
    return data.session;
   }catch(e){statusText(statusId,"Sign in status যাচাই করা যায়নি। পেজ Refresh করে আবার চেষ্টা করুন।");return null}
  }
