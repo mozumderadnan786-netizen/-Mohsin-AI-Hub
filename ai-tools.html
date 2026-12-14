@@ -20,7 +20,7 @@
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const $=id=>document.getElementById(id);let mode="general",busy=false;
  const status=(id,msg)=>$(id).textContent=msg;
- function setSession(session){const yes=!!session?.user;$("workspace").classList.toggle("hidden",!yes);$("signOut").disabled=!yes;status("authStatus",yes?"● Sign in সফল · AI Workspace প্রস্তুত":"Sign in করুন।");}
+ function setSession(session){const yes=!!session?.user;$("workspace").classList.toggle("hidden",!yes);status("authStatus",yes?"● Sign in সফল · AI Workspace প্রস্তুত":"Sign in করুন।");}
  async function ensureGuestSession(){
   const current=await client.auth.getSession();
   if(current.error)throw current.error;
