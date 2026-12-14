@@ -150,7 +150,11 @@
 <div class="panel" id="hubAiAgent" style="margin-top:16px">
 <h2>🤖 Mohsin AI Hub · Main AI Agent</h2>
 <p class="notice">Hub-এর ভেতরেই AI-কে প্রশ্ন, কোড, লেখা, ডিজাইন, মেইনটেন্যান্স, ব্যবসা বা শেখার কাজ দিতে পারবে। এটি Fiverr Agent থেকে আলাদা Hub Assistant।</p>
-<p class="notice" id="hubAiAuthStatus" aria-live="polite">AI সংযুক্ত নয়, Sign in করুন</p>
+<p class="notice" id="hubAiAuthStatus" aria-live="polite">ব্যক্তিগত অ্যাকাউন্ট দিয়ে Sign in করুন।</p><div class="panel" id="hubOwnerAuth" style="margin:12px 0;background:#101c2c">
+<strong>🔐 ব্যক্তিগত AI অ্যাকাউন্ট</strong><p class="notice">Guest access বন্ধ। নিজের ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা Sign in করুন। PIN শুধু এই ডিভাইসের অ্যাপ লক।</p>
+<label class="notice" for="hubOwnerEmail">ইমেইল</label><input id="hubOwnerEmail" class="field" type="email" autocomplete="username" maxlength="254" placeholder="আপনার ইমেইল">
+<label class="notice" for="hubOwnerPassword">পাসওয়ার্ড</label><input id="hubOwnerPassword" class="field" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="কমপক্ষে ৮ অক্ষর">
+<div class="agent-actions"><button id="hubOwnerSignIn" type="button">Sign in</button><button id="hubOwnerSignUp" type="button" style="background:#26364d;color:#eef5ff">অ্যাকাউন্ট তৈরি</button><button id="hubOwnerSignOut" type="button" class="danger hidden">Sign out</button></div><p class="notice" id="hubOwnerAuthMessage" aria-live="polite">ব্যক্তিগত অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p></div>
 <label class="notice" for="hubAiMode">কাজের ধরন</label>
 <select id="hubAiMode" class="field">
 <option value="general">🤖 General Assistant</option><option value="coding">💻 Coding & App Development</option><option value="writing">📝 Writing & Translation</option><option value="maintenance">🛠️ Electrical / Plumbing / AC / Maintenance</option><option value="business">📊 Business & Work Planning</option><option value="tutor">📚 Learning Tutor</option><option value="design">🎨 Design & UI/UX</option>
@@ -437,7 +441,7 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  function updateAuth(session){
   const signed=!!session?.user;
   const msg=signed?"● AI সক্রিয় · Guest session":"AI সংযোগ হচ্ছে…";
-  statusText("faiAuthStatus",msg);statusText("hubAiAuthStatus",msg);
+  statusText("faiAuthStatus",msg);
   $("faiWorkspace")?.classList.toggle("hidden",!signed);
   
  }
@@ -578,9 +582,24 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
 })();
 </script>
 <script>
-/* Main AI Agent uses the shared Supabase client and ai-agent function above. */
+/* Main AI Agent uses isolated permanent-user auth and the hub-ai function. */
 </script>
 <script>
 (()=>{const s=document.getElementById('launch-splash');if(!s)return;const hide=()=>s.classList.add('is-hidden');window.addEventListener('load',()=>setTimeout(hide,1800),{once:true});setTimeout(hide,5000);})();
 </script>
-</body></html>
+<script>
+(()=>{
+ const URL="https://evmjayqunkocdpssntuy.supabase.co",KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d", $=id=>document.getElementById(id);
+ if(!window.supabase?.createClient){$("hubOwnerAuthMessage").textContent="Supabase লোড হয়নি। পেজ রিফ্রেশ করুন।";return}
+ const hub=window.mohsinHubClient||(window.mohsinHubClient=window.supabase.createClient(URL,KEY,{auth:{storageKey:"mohsin-hub-owner-auth-v1",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
+ const msg=t=>$("hubOwnerAuthMessage").textContent=t, status=t=>$("hubAiAuthStatus").textContent=t;
+ function render(s){const yes=!!s?.user&&!s.user.is_anonymous;$("hubAiRun").disabled=!yes;$("hubOwnerSignOut").classList.toggle("hidden",!yes);$("hubOwnerSignIn").disabled=yes;$("hubOwnerSignUp").disabled=yes;status(yes?"● ব্যক্তিগত অ্যাকাউন্টে Sign in করা হয়েছে":"ব্যক্তিগত অ্যাকাউন্ট দিয়ে Sign in করুন।");if(!yes)$("hubAiStatus").textContent="AI ব্যবহার করতে আগে ব্যক্তিগত অ্যাকাউন্টে Sign in করুন।"}
+ async function refresh(){const {data,error}=await hub.auth.getSession();if(error)throw error;render(data.session)}
+ async function auth(kind){const email=$("hubOwnerEmail").value.trim().toLowerCase(),password=$("hubOwnerPassword").value;if(!email||!password){msg("ইমেইল ও পাসওয়ার্ড পূরণ করুন।");return}if(password.length<8){msg("পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");return}$("hubOwnerSignIn").disabled=$("hubOwnerSignUp").disabled=true;msg(kind==="signup"?"অ্যাকাউন্ট তৈরি হচ্ছে…":"Sign in হচ্ছে…");try{const r=kind==="signup"?await hub.auth.signUp({email,password}):await hub.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(kind==="signup"&&!r.data.session){msg("অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল verification সম্পন্ন করে তারপর Sign in করুন।");render(null);return}await refresh();msg("Sign in সফল।")}catch(e){msg(e?.message||"Authentication ব্যর্থ হয়েছে।")}finally{$("hubOwnerSignIn").disabled=false;$("hubOwnerSignUp").disabled=false}}
+ $("hubOwnerSignIn").onclick=()=>auth("signin");$("hubOwnerSignUp").onclick=()=>auth("signup");
+ $("hubOwnerSignOut").onclick=async()=>{const {error}=await hub.auth.signOut();if(error){msg("Sign out হয়নি।");return}render(null);msg("Sign out সম্পন্ন।")};
+ hub.auth.onAuthStateChange((_event,s)=>render(s));
+ $("hubAiRun").onclick=async()=>{const prompt=$("hubAiPrompt").value.trim(),mode=$("hubAiMode").value,btn=$("hubAiRun");if(!prompt){$("hubAiStatus").textContent="আগে নির্দেশনা লিখুন।";return}if(prompt.length>4000){$("hubAiStatus").textContent="নির্দেশনা সর্বোচ্চ ৪০০০ অক্ষরের মধ্যে রাখুন।";return}const {data,error:se}=await hub.auth.getSession(),s=data?.session;if(se||!s||s.user?.is_anonymous){$("hubAiStatus").textContent="ব্যক্তিগত অ্যাকাউন্টে Sign in করুন।";return}btn.disabled=true;btn.textContent="AI কাজ করছে…";$("hubAiStatus").textContent="ব্যক্তিগত AI সার্ভারে অনুরোধ পাঠানো হচ্ছে…";try{const {data,error}=await hub.functions.invoke("hub-ai",{body:{mode:mode==="tutor"?"learning":mode,prompt}});if(error||data?.error)throw new Error(data?.error||error?.message||"AI সার্ভিসে সমস্যা");$("hubAiAnswer").value=data.answer||"AI কোনো উত্তর দেয়নি।";$("hubAiStatus").textContent="উত্তর তৈরি হয়েছে।"}catch(e){$("hubAiStatus").textContent=e?.message||"AI সংযোগে সমস্যা হয়েছে।"}finally{btn.disabled=false;btn.textContent="AI Agent-কে কাজ দাও"}};
+ refresh().catch(()=>{render(null);msg("Auth status পাওয়া যায়নি। ইন্টারনেট পরীক্ষা করুন।")});
+})();
+</script></body></html>
