@@ -6,25 +6,49 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: mohsin-ai-hub-firebase-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
 
-      - name: Prepare service account credentials
+      - name: Validate service account credentials
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MOHSIN_AI_HUB }}
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
-            echo "Missing GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_MOHSIN_AI_HUB"
+            echo "::error::Missing GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_MOHSIN_AI_HUB"
             exit 1
           fi
+          node -e '
+            let account;
+            try {
+              account = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+            } catch {
+              console.error("The Firebase service-account secret is not valid JSON.");
+              process.exit(1);
+            }
+            if (!account.client_email || !account.private_key || account.type !== "service_account") {
+              console.error("The secret must be a service-account JSON with client_email and private_key.");
+              process.exit(1);
+            }
+          '
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          chmod 600 "$RUNNER_TEMP/firebase-service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
 
       - name: Deploy Hosting and Firestore rules
