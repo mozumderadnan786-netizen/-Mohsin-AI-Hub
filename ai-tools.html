@@ -7,35 +7,26 @@
 <header class="head"><img src="logo-96.jpg" alt="Mohsin AI Hub"><div><h1>Mohsin AI Hub · AI Workspace</h1><div class="muted">AI টুল এখন এই অ্যাপের ভেতরেই</div></div></header>
 <a class="back" href="index.html">← মূল Mohsin AI Hub</a>
 <section class="panel hero"><h2>এক জায়গায় একাধিক AI কাজ</h2><p>এখানে আলাদা AI মোড বেছে একই Hub-এর নিরাপদ backend দিয়ে কাজ করা যাবে। বর্তমানে সংযুক্ত provider server-side-এ স্বয়ংক্রিয়ভাবে ব্যবহৃত হবে; Claude ব্যর্থ হলে Gemini fallback হতে পারে। কোনো provider-এর API key এই পেজে রাখা হয় না।</p></section>
-<section class="panel" id="authPanel"><h3>🤖 Guest access</h3><p class="note">Email, Password বা Google Sign-in ছাড়াই AI Workspace চালু হবে। এই ব্রাউজারে একটি অস্থায়ী Guest session সংরক্ষিত থাকবে।</p><p class="status" id="authStatus">নিরাপদ Guest session তৈরি হচ্ছে…</p></section>
+<section class="panel" id="authPanel"><h3>🔐 ব্যক্তিগত অ্যাকাউন্ট</h3><p class="note">Guest access বন্ধ। নিজের ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা Sign in করুন। এই ডিভাইসের PIN আলাদা অ্যাপ লক।</p><label for="ownerEmail">ইমেইল</label><input class="field" id="ownerEmail" type="email" autocomplete="username" maxlength="254" placeholder="আপনার ইমেইল"><label for="ownerPassword">পাসওয়ার্ড</label><input class="field" id="ownerPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="কমপক্ষে ৮ অক্ষর"><div class="row"><button id="ownerSignIn">Sign in</button><button id="ownerSignUp" class="secondary">অ্যাকাউন্ট তৈরি</button><button id="ownerSignOut" class="secondary hidden">Sign out</button></div><p class="status" id="authStatus">ব্যক্তিগত অ্যাকাউন্ট দিয়ে Sign in করুন।</p></section>
 <section class="panel hidden" id="workspace"><h3>🧠 AI Agent নির্বাচন</h3><div class="grid" id="modes">
 <button class="mode active" data-mode="general">🤖 General Assistant</button><button class="mode" data-mode="coding">💻 Coding Assistant</button><button class="mode" data-mode="writing">✍️ Writing Assistant</button><button class="mode" data-mode="design">🎨 Design Assistant</button><button class="mode" data-mode="maintenance">🛠️ Maintenance Assistant</button><button class="mode" data-mode="business">📊 Business Assistant</button><button class="mode" data-mode="tutor">📚 Study Tutor</button>
 </div><label for="prompt">কী কাজ করতে হবে লিখুন</label><textarea class="field" id="prompt" maxlength="4000" placeholder="আপনার প্রশ্ন বা কাজের নির্দেশনা লিখুন…"></textarea><div class="row"><button id="run">AI-কে পাঠান</button><button id="clear" class="secondary">Clear</button></div><p class="status" id="runStatus">প্রথমে একটি AI Agent নির্বাচন করুন।</p><h3>উত্তর</h3><div class="answer" id="answer">AI-এর উত্তর এখানে দেখা যাবে।</div><div class="row" style="margin-top:10px"><button id="copy" class="secondary">উত্তর Copy</button></div></section>
 <section class="panel"><h3>🔒 নিরাপত্তা</h3><p class="note">API key বা secret কখনো এখানে, GitHub frontend-এ বা কাউকে পাঠাবেন না। AI ব্যবহার করলে provider-এর usage অনুযায়ী খরচ হতে পারে। API billing ও account setup অভিভাবক/অনুমোদিত প্রাপ্তবয়স্কের তত্ত্বাবধানে করতে হবে। এই workspace কোনো third-party website embed করে না; অনুমোদিত API দিয়েই উত্তর নেয়।</p></section>
 </main>
 <script>
-(()=> {
- const SUPABASE_URL="https://evmjayqunkocdpssntuy.supabase.co";
- const SUPABASE_PUBLIC_KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d";
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const $=id=>document.getElementById(id);let mode="general",busy=false;
+(()=>{
+ const URL="https://evmjayqunkocdpssntuy.supabase.co",KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d",$=id=>document.getElementById(id);
+ const client=window.supabase.createClient(URL,KEY,{auth:{storageKey:"mohsin-hub-owner-auth-v1",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let mode="general",busy=false;
  const status=(id,msg)=>$(id).textContent=msg;
- function setSession(session){const yes=!!session?.user;$("workspace").classList.toggle("hidden",!yes);status("authStatus",yes?"● Sign in সফল · AI Workspace প্রস্তুত":"Sign in করুন।");}
- async function ensureGuestSession(){
-  const current=await client.auth.getSession();
-  if(current.error)throw current.error;
-  if(current.data?.session){setSession(current.data.session);return}
-  status("authStatus","নিরাপদ Guest session তৈরি হচ্ছে…");
-  const guest=await client.auth.signInAnonymously();
-  if(guest.error)throw guest.error;
-  setSession(guest.data?.session||null);
-  if(!guest.data?.session)throw new Error("Guest session পাওয়া যায়নি");
- }
- client.auth.onAuthStateChange((_event,session)=>setSession(session));
- ensureGuestSession().catch(()=>status("authStatus","Guest access চালু হয়নি। Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-ins চালু করতে হবে।"));
+ function render(s){const yes=!!s?.user&&!s.user.is_anonymous;$("workspace").classList.toggle("hidden",!yes);$("ownerSignOut").classList.toggle("hidden",!yes);$("ownerSignIn").disabled=yes;$("ownerSignUp").disabled=yes;status("authStatus",yes?"● ব্যক্তিগত অ্যাকাউন্টে Sign in করা হয়েছে":"ব্যক্তিগত অ্যাকাউন্ট দিয়ে Sign in করুন।")}
+ async function refresh(){const {data,error}=await client.auth.getSession();if(error)throw error;render(data.session)}
+ async function auth(kind){const email=$("ownerEmail").value.trim().toLowerCase(),password=$("ownerPassword").value;if(!email||!password){status("authStatus","ইমেইল ও পাসওয়ার্ড পূরণ করুন।");return}if(password.length<8){status("authStatus","পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");return}$("ownerSignIn").disabled=$("ownerSignUp").disabled=true;status("authStatus",kind==="signup"?"অ্যাকাউন্ট তৈরি হচ্ছে…":"Sign in হচ্ছে…");try{const r=kind==="signup"?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(kind==="signup"&&!r.data.session){status("authStatus","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল verification করে তারপর Sign in করুন।");render(null);return}await refresh();status("authStatus","Sign in সফল।")}catch(e){status("authStatus",e?.message||"Authentication ব্যর্থ হয়েছে।")}finally{$("ownerSignIn").disabled=false;$("ownerSignUp").disabled=false}}
+ $("ownerSignIn").onclick=()=>auth("signin");$("ownerSignUp").onclick=()=>auth("signup");$("ownerSignOut").onclick=async()=>{const {error}=await client.auth.signOut();if(error){status("authStatus","Sign out হয়নি।");return}render(null)};
+ client.auth.onAuthStateChange((_event,s)=>render(s));
  document.querySelectorAll("[data-mode]").forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b===btn));status("runStatus","নির্বাচিত Agent: "+btn.textContent.trim())});
- $("run").onclick=async()=>{if(busy)return;const prompt=$("prompt").value.trim();if(!prompt){status("runStatus","আগে নির্দেশনা লিখুন।");return}if(prompt.length>4000){status("runStatus","সর্বোচ্চ ৪০০০ অক্ষর লিখুন।");return}const {data:{session}}=await client.auth.getSession();if(!session){status("runStatus","আগে Sign in করুন।");setSession(null);return}busy=true;$("run").disabled=true;status("runStatus","AI আপনার অনুরোধ প্রক্রিয়া করছে…");try{const {data,error}=await client.functions.invoke("ai-agent",{body:{agent:mode,prompt}});if(error)throw error;if(data?.error)throw new Error(data.error);$("answer").textContent=data?.answer||"AI কোনো উত্তর দেয়নি।";status("runStatus","উত্তর তৈরি হয়েছে · Provider: "+(data?.provider||"server selected"));}catch(e){$("answer").textContent="";status("runStatus",e?.message||"AI সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।")}finally{busy=false;$("run").disabled=false}};
- $("clear").onclick=()=>{$("prompt").value="";$("answer").textContent="AI-এর উত্তর এখানে দেখা যাবে।";status("runStatus","ফর্ম পরিষ্কার করা হয়েছে।")};
- $("copy").onclick=async()=>{const value=$("answer").textContent;if(!value||value.startsWith("AI-এর উত্তর"))return;try{await navigator.clipboard.writeText(value);status("runStatus","উত্তর Copy হয়েছে।")}catch{status("runStatus","Copy করতে উত্তরটি নির্বাচন করুন।")}};
+ $("run").onclick=async()=>{if(busy)return;const prompt=$("prompt").value.trim();if(!prompt){status("runStatus","আগে নির্দেশনা লিখুন।");return}if(prompt.length>4000){status("runStatus","সর্বোচ্চ ৪০০০ অক্ষর লিখুন।");return}const {data,error:se}=await client.auth.getSession(),s=data?.session;if(se||!s||s.user?.is_anonymous){status("runStatus","ব্যক্তিগত অ্যাকাউন্টে Sign in করুন।");render(null);return}busy=true;$("run").disabled=true;status("runStatus","AI আপনার অনুরোধ প্রক্রিয়া করছে…");try{const {data,error}=await client.functions.invoke("hub-ai",{body:{mode:mode==="tutor"?"learning":mode,prompt}});if(error||data?.error)throw new Error(data?.error||error?.message||"AI unavailable");$("answer").textContent=data?.answer||"AI কোনো উত্তর দেয়নি।";status("runStatus","উত্তর তৈরি হয়েছে।")}catch(e){$("answer").textContent="";status("runStatus",e?.message||"AI সংযোগে সমস্যা হয়েছে।")}finally{busy=false;$("run").disabled=false}};
+ $("clear").onclick=()=>{$("prompt").value="";$("answer").textContent="AI-এর উত্তর এখানে দেখা যাবে।";status("runStatus","ফর্ম পরিষ্কার করা হয়েছে।")};$("copy").onclick=async()=>{const v=$("answer").textContent;if(!v||v.startsWith("AI-এর উত্তর"))return;try{await navigator.clipboard.writeText(v);status("runStatus","উত্তর Copy হয়েছে।")}catch{status("runStatus","উত্তর নির্বাচন করে Copy করুন।")}};
+ refresh().catch(()=>render(null));
 })();
 </script></body></html>
