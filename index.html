@@ -441,7 +441,7 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   btn.disabled=true;
   statusText("faiAuthStatus","Google Sign-in প্রস্তুত হচ্ছে…");
   try{
-   const redirectTo=new URL(window.location.pathname,window.location.origin).href;
+   const redirectTo="https://mozumderadnan786-netizen.github.io/-Mohsin-AI-Hub/";
    const {data,error}=await client.auth.signInWithOAuth({
     provider:"google",
     options:{redirectTo,queryParams:{prompt:"select_account"},skipBrowserRedirect:true}
