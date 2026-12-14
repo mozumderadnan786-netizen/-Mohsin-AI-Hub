@@ -400,8 +400,8 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
 
 /* Shared Supabase Auth + the single ai-agent Edge Function. */
 (()=>{
- const SUPABASE_URL="https://evmjayqunkocdpssntuy.supabase.co";
- const SUPABASE_PUBLIC_KEY="sb_publishable__h3NuGSJVhnYxvF2eH_CXA_VLrS8w2d";
+ const SUPABASE_URL="https://huwarpumwimmehsbswak.supabase.co";
+ const SUPABASE_PUBLIC_KEY="sb_publishable_t2h019oo0qNszZnfy0pbOQ_FLybkKOd";
  const $=id=>document.getElementById(id);
  if(!window.supabase?.createClient){
   ["faiAuthStatus","hubAiAuthStatus"].forEach(id=>{const n=$(id);if(n)n.textContent="Supabase লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করুন।"});
@@ -415,7 +415,7 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   if(status===401)return "আপনার সেশন শেষ হয়েছে। আবার Sign in করুন।";
   if(status===429)return "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।";
   if(status===403)return "এই ওয়েবসাইটের Origin অনুমোদিত নয়। Supabase Edge Function-এর CORS সেটিং পরীক্ষা করতে হবে।";
-  if(status===404)return "ai-agent Function পাওয়া যায়নি। Supabase-এ Function নাম ও Deployment পরীক্ষা করুন।";
+  if(status===404)return "ai-assistant Function পাওয়া যায়নি। Supabase-এ Function নাম ও Deployment পরীক্ষা করুন।";
   if(status===502||status===503)return "AI সার্ভিস এখন প্রস্তুত নয়। Supabase Secret (ANTHROPIC_API_KEY অথবা GEMINI_API_KEY) ও Deployment পরীক্ষা করতে হবে.";
   if(status===504)return "AI উত্তর দিতে সময় নিচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
   const raw=(data?.error||err?.message||"").toString().toLowerCase();
@@ -426,7 +426,9 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
   return "AI উত্তর তৈরি করতে পারেনি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
  }
  async function invokeAgent(agent,prompt){
-  const {data,error}=await client.functions.invoke("ai-agent",{body:{agent,prompt}});
+  const taskMap={fiverrdesign:"design",fiverrcoding:"coding",gig:"gig_description",clientreply:"buyer_reply",seo:"gig_seo",pricing:"pricing",proposal:"proposal",portfolio:"portfolio",quality:"quality_review"};
+  const task=taskMap[agent]||agent;
+  const {data,error}=await client.functions.invoke("ai-assistant",{body:{task,prompt}});
   if(error||data?.error)throw {message:error?.message||data?.error||"AI unavailable",data,status:error?.context?.status||error?.status||0,context:error?.context};
   if(typeof data?.answer!=="string"||!data.answer.trim())throw {message:"AI returned no answer"};
   return data.answer;
