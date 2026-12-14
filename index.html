@@ -439,22 +439,6 @@ init();window.addEventListener('load',()=>{if(window.google?.accounts?.oauth2)in
  client.auth.onAuthStateChange((_event,session)=>updateAuth(session));
  refreshAuth();
 
- $("faiSignUp").onclick=async()=>{
-  const email=$("faiEmail").value.trim(),password=$("faiPassword").value;
-  if(!email||password.length<8){statusText("faiAuthStatus","সঠিক Email ও অন্তত ৮ অক্ষরের Password দিন।");return}
-  statusText("faiAuthStatus","Account তৈরি হচ্ছে…");
-  const {data,error}=await client.auth.signUp({email,password});
-  statusText("faiAuthStatus",error?"Account তৈরি হয়নি। Email ও Password পরীক্ষা করুন।":(data.session?"Account তৈরি হয়েছে।":"Confirmation email পাঠানো হয়েছে। Email verify করে Sign in করুন।"));
- };
- $("faiSignIn").onclick=async()=>{
-  const email=$("faiEmail").value.trim(),password=$("faiPassword").value;
-  if(!email||!password){statusText("faiAuthStatus","Email ও Password দিন।");return}
-  statusText("faiAuthStatus","Sign in হচ্ছে…");
-  const {error}=await client.auth.signInWithPassword({email,password});
-  if(error)statusText("faiAuthStatus","Sign in হয়নি। Email, Password ও Email verification পরীক্ষা করুন।");
- };
- $("faiSignOut").onclick=async()=>{const {error}=await client.auth.signOut();if(error)statusText("faiAuthStatus","Sign out হয়নি। আবার চেষ্টা করুন।");else updateAuth(null)};
-
  $("faiRun").onclick=async()=>{
   const prompt=$("faiPromptInput").value.trim(),agent=$("faiMode").value,btn=$("faiRun");
   if(!prompt){statusText("faiRunStatus","আগে কাজের নির্দেশনা লিখুন।");return}
