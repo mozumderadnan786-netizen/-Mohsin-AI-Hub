@@ -199,10 +199,44 @@ function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.
 async function derive(pin,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 const b64=b=>{const bytes=new Uint8Array(b);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let vaultUnlockPending=false;let vaultReturnTab="vault";
-async function init(){mode=localStorage.getItem('mah_auth')?'unlock':'setup';$('lock').classList.add('hidden');$('app').classList.remove('hidden');}
+let appPinMode='setup',appPinConfirm='';
+async function init(){
+ const saved=localStorage.getItem('mah_app_pin');
+ appPinMode=saved?'unlock':'setup';
+ $('lockTitle').textContent=saved?'🔐 Mohsin AI Hub · ব্যক্তিগত প্রবেশ':'🔐 ব্যক্তিগত PIN তৈরি করুন';
+ $('lockText').textContent=saved?'আপনার ৬ সংখ্যার PIN দিন।':'প্রথমবার ব্যবহারের জন্য ৬ সংখ্যার PIN তৈরি করুন।';
+ $('unlock').textContent=saved?'প্রবেশ করুন':'PIN তৈরি করুন';
+ $('lockMsg').textContent=saved?'':'একটি PIN তৈরি করুন, পরের ধাপে একই PIN আবার দিতে হবে।';
+ $('pin').value='';$('app').classList.add('hidden');$('lock').classList.remove('hidden');
+}
 function requestVaultUnlock(returnTab="vault"){vaultReturnTab=returnTab;const saved=localStorage.getItem('mah_auth');mode=saved?'unlock':'setup';vaultUnlockPending=true;$('lockTitle').textContent=saved?'🔐 Private Vault খুলতে PIN দিন':'🔐 Private Vault-এর জন্য PIN তৈরি করুন';$('lockText').textContent=saved?'ছবি ও PDF-এর এনক্রিপশন খুলতে আপনার ৬ সংখ্যার Vault PIN দিন।':'প্রথমবার Vault ব্যবহারের জন্য একটি ৬ সংখ্যার PIN তৈরি করুন।';$('unlock').textContent=saved?'Vault খুলুন':'PIN তৈরি করুন';$('lockMsg').textContent='';$('pin').value='';$('app').classList.add('hidden');$('lock').classList.remove('hidden');}
-$('unlock').onclick=async()=>{const pin=$('pin').value;if(!/^\d{6}$/.test(pin)){$('lockMsg').textContent='ঠিক ৬টি সংখ্যা দিন।';return}if(localStorage.getItem('mah_google_connected')==='1'&&!driveToken&&driveTokenClient){silentReconnect=true;try{driveTokenClient.requestAccessToken({prompt:''})}catch(e){silentReconnect=false}}try{const saved=localStorage.getItem('mah_auth');if(!saved){const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pin,salt);const iv=crypto.getRandomValues(new Uint8Array(12));const proof=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode('mohsin-hub-ok'));localStorage.setItem('mah_auth',JSON.stringify({salt:b64(salt),iv:b64(iv),proof:b64(proof)}))}else{const x=JSON.parse(saved);key=await derive(pin,un64(x.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(x.iv)},key,un64(x.proof));if(new TextDecoder().decode(plain)!=='mohsin-hub-ok')throw Error('pin')}$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('pin').value='';vaultUnlockPending=false;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===vaultReturnTab));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==vaultReturnTab));await listPhotos();if(vaultReturnTab==='photoalbum')await renderPhotoAlbum();if(driveToken){try{await cloudReconcile()}catch(e){setCloudStatus('Cloud sync ব্যর্থ: '+(e.message||'অজানা সমস্যা'),true)}}}catch(e){key=null;$('lockMsg').textContent='Vault PIN সঠিক নয়, আবার চেষ্টা করুন।'}};
-function lockApp(){key=null;$('pin').value='';$('lockMsg').textContent='';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='home'));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!=='home'));$('lock').classList.add('hidden');$('app').classList.remove('hidden');}
+$('unlock').onclick=async()=>{
+ const pin=$('pin').value;
+ if(!vaultUnlockPending){
+  if(!/^\d{6}$/.test(pin)){$('lockMsg').textContent='ঠিক ৬টি সংখ্যা দিন।';return}
+  try{
+   if(appPinMode==='setup'){
+    if(!appPinConfirm){appPinConfirm=pin;$('pin').value='';$('lockText').textContent='একই ৬ সংখ্যার PIN আবার লিখুন।';$('unlock').textContent='PIN নিশ্চিত করুন';$('lockMsg').textContent='দ্বিতীয়বার PIN লিখুন।';return}
+    if(pin!==appPinConfirm){appPinConfirm='';$('pin').value='';$('lockText').textContent='PIN দুটি মেলেনি। নতুন PIN তৈরি করুন।';$('unlock').textContent='PIN তৈরি করুন';$('lockMsg').textContent='আবার শুরু করুন।';return}
+    const salt=crypto.getRandomValues(new Uint8Array(16)),pinKey=await derive(pin,salt),iv=crypto.getRandomValues(new Uint8Array(12));
+    const proof=await crypto.subtle.encrypt({name:'AES-GCM',iv},pinKey,new TextEncoder().encode('mohsin-hub-personal-pin-v1'));
+    localStorage.setItem('mah_app_pin',JSON.stringify({salt:b64(salt),iv:b64(iv),proof:b64(proof)}));
+    appPinConfirm='';appPinMode='unlock';
+   }else{
+    const saved=JSON.parse(localStorage.getItem('mah_app_pin')||'null');
+    if(!saved)throw new Error('setup');
+    const pinKey=await derive(pin,un64(saved.salt));
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(saved.iv)},pinKey,un64(saved.proof));
+    if(new TextDecoder().decode(plain)!=='mohsin-hub-personal-pin-v1')throw new Error('pin');
+   }
+   $('lock').classList.add('hidden');$('app').classList.remove('hidden');$('pin').value='';$('lockMsg').textContent='';
+   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!=='home'));
+   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='home'));
+  }catch(e){$('pin').value='';$('lockMsg').textContent='PIN সঠিক নয়। আবার চেষ্টা করুন।'}
+  return;
+ }
+ if(!/^\d{6}$/.test(pin)){$('lockMsg').textContent='ঠিক ৬টি সংখ্যা দিন।';return}if(localStorage.getItem('mah_google_connected')==='1'&&!driveToken&&driveTokenClient){silentReconnect=true;try{driveTokenClient.requestAccessToken({prompt:''})}catch(e){silentReconnect=false}}try{const saved=localStorage.getItem('mah_auth');if(!saved){const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pin,salt);const iv=crypto.getRandomValues(new Uint8Array(12));const proof=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode('mohsin-hub-ok'));localStorage.setItem('mah_auth',JSON.stringify({salt:b64(salt),iv:b64(iv),proof:b64(proof)}))}else{const x=JSON.parse(saved);key=await derive(pin,un64(x.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(x.iv)},key,un64(x.proof));if(new TextDecoder().decode(plain)!=='mohsin-hub-ok')throw Error('pin')}$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('pin').value='';vaultUnlockPending=false;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===vaultReturnTab));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==vaultReturnTab));await listPhotos();if(vaultReturnTab==='photoalbum')await renderPhotoAlbum();if(driveToken){try{await cloudReconcile()}catch(e){setCloudStatus('Cloud sync ব্যর্থ: '+(e.message||'অজানা সমস্যা'),true)}}}catch(e){key=null;$('lockMsg').textContent='Vault PIN সঠিক নয়, আবার চেষ্টা করুন।'}};
+function lockApp(){key=null;$('pin').value='';$('lockMsg').textContent='';appPinMode='unlock';$('lockTitle').textContent='🔐 Mohsin AI Hub · ব্যক্তিগত প্রবেশ';$('lockText').textContent='আপনার ৬ সংখ্যার PIN দিন।';$('unlock').textContent='প্রবেশ করুন';$('app').classList.add('hidden');$('lock').classList.remove('hidden');}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if((b.dataset.tab==='vault'||b.dataset.tab==='photoalbum')&&!key){requestVaultUnlock(b.dataset.tab);return}document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='vault')listPhotos();if(b.dataset.tab==='photoalbum')renderPhotoAlbum()});
 $('relock').onclick=lockApp;
 $('changePin').onclick=async()=>{if(!key)return;const next=prompt('নতুন ৬ ডিজিটের PIN দিন');if(!/^\d{6}$/.test(next||'')){alert('৬ ডিজিটের PIN দিতে হবে।');return}const confirmPin=prompt('নতুন PIN আবার লিখুন');if(confirmPin!==next){alert('দুইবারের PIN মিলেনি। কোনো পরিবর্তন হয়নি।');return}try{const rows=await readVaultRows();const salt=crypto.getRandomValues(new Uint8Array(16));const nextKey=await derive(next,salt);const changed=[];for(const p of rows){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p.iv)},key,p.data);const iv=crypto.getRandomValues(new Uint8Array(12));const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},nextKey,plain);changed.push({...p,iv:b64(iv),data})}const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');const store=tx.objectStore(STORE);changed.forEach(p=>store.put(p));tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});const authIv=crypto.getRandomValues(new Uint8Array(12));const proof=await crypto.subtle.encrypt({name:'AES-GCM',iv:authIv},nextKey,new TextEncoder().encode('mohsin-hub-ok'));localStorage.setItem('mah_auth',JSON.stringify({salt:b64(salt),iv:b64(authIv),proof:b64(proof)}));key=nextKey;await listPhotos();alert('PIN পরিবর্তন হয়েছে এবং সংরক্ষিত ফাইলগুলো নতুন PIN দিয়ে পুনরায় এনক্রিপ্ট করা হয়েছে।')}catch(e){alert('PIN পরিবর্তন ব্যর্থ হয়েছে। পুরোনো PIN এখনো কার্যকর আছে।')}};
